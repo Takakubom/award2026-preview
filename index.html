@@ -2618,9 +2618,15 @@ html.evn-open-now,html.evn-open-now body{overflow:hidden!important;overscroll-be
 @media (prefers-reduced-motion:reduce){.evcopy{opacity:1;transform:none;transition:none}}
 @media (max-width:720px){
   .evcopy{margin:16px 0 22px}
-  .evcopy-lead{font-size:17px;letter-spacing:.04em}
+  .evcopy-lead{font-size:clamp(14px,4.1vw,16px);letter-spacing:.02em;white-space:nowrap}
   .evcopy-body{margin-top:8px!important;font-size:12.5px;letter-spacing:.03em;line-height:1.8}
   .evcopy-br{display:inline}
+  /* リード文が入った分、トロフィーを小さく・すき間を詰める */
+  .ev .evz .trophy{--w:clamp(50px,7svh,66px)}
+  .ev .evz{gap:10px}
+  .ev .evz-c{gap:12px}
+  .ev .evz-spact{gap:6px}
+  .ev .evcopy{margin:12px 0 14px}
 }
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-31J8B84FHR"></script>
