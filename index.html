@@ -2008,7 +2008,10 @@ html.ty-open,html.ty-open body{overflow:hidden}
   .hb-list{max-width:none;width:330px}
   .hb-en{white-space:nowrap}
 }
-/* comment ticker：表示する（2026-12-02 に戻した） */
+/* comment ticker removed (for now) */
+.top-ticker{display:none!important}
+:root{--tb:0px!important;--hh:60px!important}
+@media (max-height:500px) and (orientation:landscape){:root{--hh:52px!important}}
 @media (min-width:721px){
   .hb-in{width:calc(var(--hbl) + 280px + 36px)!important;padding-right:36px!important;overflow-x:hidden!important}
   .hb-list{width:280px}
