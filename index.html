@@ -2552,8 +2552,8 @@ html.evn-open-now,html.evn-open-now body{overflow:hidden!important;overscroll-be
   .evz-c{grid-column:1/-1}
 }
 /* スマホ：THE AWARDS の BEST FILM の画像が細いので、高さを足す */
-@media (max-width:720px){.aw2-hero{height:clamp(150px,25svh,230px)!important;aspect-ratio:auto!important}}
-@media (max-width:720px) and (max-height:700px){.aw2-hero{height:clamp(130px,22svh,180px)!important}}
+@media (max-width:720px){.aw2-hero{height:clamp(120px,18svh,170px)!important;aspect-ratio:auto!important}}
+@media (max-width:720px) and (max-height:700px){.aw2-hero{height:clamp(110px,16svh,140px)!important}}
 /* チケットを購入する：同じガラスのボタンのまま、濃い地と白い縁、チケットのアイコンで目立たせる */
 .evz [data-ticket]{background:rgba(3,25,27,.55)!important;border:0!important;color:#fff!important;box-shadow:none!important}
 .evz [data-ticket]:hover{border:0!important}
@@ -2622,11 +2622,20 @@ html.evn-open-now,html.evn-open-now body{overflow:hidden!important;overscroll-be
   .evcopy-body{margin-top:8px!important;font-size:12.5px;letter-spacing:.03em;line-height:1.8}
   .evcopy-br{display:inline}
   /* リード文が入った分、トロフィーを小さく・すき間を詰める */
-  .ev .evz .trophy{--w:clamp(50px,7svh,66px)}
+  .ev .evz .trophy{--w:clamp(56px,9.5svh,88px)}
   .ev .evz{gap:10px}
   .ev .evz-c{gap:12px}
   .ev .evz-spact{gap:6px}
   .ev .evcopy{margin:12px 0 14px}
+}
+/* スマホ：THE EVENT を 2 画面に分ける。1 画面目＝見出し・リード文・トロフィー・チケット・注意事項／2 画面目＝開催概要だけ */
+@media (max-width:720px){
+  #event.ev{display:block!important;min-height:0!important;padding:0!important}
+  #event > .wrap{display:grid;grid-template-rows:auto auto 1fr 100svh;min-height:200svh;box-sizing:border-box;padding-top:calc(var(--hh,60px) + 16px)}
+  #event .evz{display:contents}
+  #event .evz-c{grid-row:3;justify-content:center;padding-bottom:calc(var(--vb,84px) + 14px)}
+  #event .evz-l{grid-row:4;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;height:100svh;padding:calc(var(--hh,60px) + 12px) 0 calc(var(--vb,84px) + 12px)}
+  #event .evz-r{display:none}
 }
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-31J8B84FHR"></script>
