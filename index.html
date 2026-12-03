@@ -2285,8 +2285,7 @@ html.pl-open{overflow:hidden}
 
 /* ===== THE EVENT：12/20 の授賞式イベント（THE AWARDS の下）。上に日時・会場・チケット、下に当日のタイムテーブル ===== */
 /* フッターは THE EVENT の上に重なる（前は THE AWARDS の上）。THE AWARDS は他のセクションと同じく投票バーの分だけ空ける */
-.aw2{padding-bottom:calc(var(--vb) + 1svh)}
-.ev{position:relative;overflow:hidden;isolation:isolate;color:#fff;min-height:100svh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:calc(var(--hh,60px) + 2svh) 0 calc(var(--fh,96px) + 3svh);background:var(--ink)}
+.ev{position:relative;overflow:hidden;isolation:isolate;color:#fff;min-height:100svh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:calc(var(--hh,60px) + 2svh) 0 calc(var(--vb,92px) + 3svh);background:var(--ink)}
 /* 背景は FV（1部）とまったく同じ：KV が液体のようにうねる（WebGL、下の script）。動かない時は KV の画像のまま */
 .ev::before{content:"";position:absolute;inset:0;z-index:-3;background:var(--kv) center/cover no-repeat}
 @media (max-aspect-ratio:4/5){.ev::before{background-image:var(--kvsp)}}
@@ -2389,7 +2388,7 @@ html.pl-open{overflow:hidden}
 @media (max-width:720px){.evx-when{gap:8px;flex-wrap:wrap;justify-content:center}.evx-date{font-size:clamp(84px,27vw,130px)}}
 @media (min-width:721px) and (max-height:700px){.ev-d{display:none}}
 @media (max-width:900px){
-  .ev{min-height:0;display:block;padding:calc(var(--hh,60px) + 28px) 0 calc(var(--fh,118px) + 32px)}
+  .ev{min-height:0;display:block;padding:calc(var(--hh,60px) + 28px) 0 calc(var(--vb,84px) + 28px)}
   .ev-info{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .ev-info > div:first-child{grid-column:1/-1;border-bottom:1px solid var(--rule)}
   .ev-info > div:nth-child(2){padding-left:0;border-left:0}
@@ -2584,7 +2583,7 @@ html.evn-open-now,html.evn-open-now body{overflow:hidden!important;overscroll-be
 /* スマホ：THE EVENT を 2 画面に。上にトロフィー（小）と日付・チケットのボタンを横並び、続けて開催概要、次の画面にタイムテーブル */
 .evz-tabs{display:none}
 @media (max-width:720px){
-  .ev{min-height:100svh!important;display:flex!important;flex-direction:column;justify-content:center;padding:calc(var(--hh,60px) + 16px) 0 calc(var(--fh,118px) + 20px)!important}
+  .ev{min-height:100svh!important;display:flex!important;flex-direction:column;justify-content:center;padding:calc(var(--hh,60px) + 16px) 0 calc(var(--vb,84px) + 16px)!important}
   .ev .sec-title{margin-bottom:6px!important}
   .evz{gap:14px}
   .evz-c{display:flex!important;flex-direction:column;align-items:center;gap:14px}
@@ -2837,8 +2836,8 @@ gtag('config', 'G-31J8B84FHR');
   <button type="button" aria-label="ノミネート作品の予告編"></button>
   <button type="button" aria-label="投票の流れ"></button>
   <button type="button" aria-label="ノミネート作品"></button>
-  <button type="button" aria-label="アワード"></button>
   <button type="button" aria-label="授賞式イベント"></button>
+  <button type="button" aria-label="アワード"></button>
 </nav>
 <main>
   <section class="finale" id="finale" aria-label="SAMANSA AWARD 2026"><span class="fin-bg" aria-hidden="true"></span><canvas class="fin-gl" aria-hidden="true"></canvas><div class="fin-logo" aria-hidden="true"><div class="kvlogo"><svg class="lyr year" viewBox="0 0 814.11 115.52" style="mix-blend-mode:soft-light"><path fill="none" stroke="#fff" stroke-miterlimit="10" d="M690.84,45.23l48.53-.08v12.19l-68.35.08v-9.44c-.24-10.07,7.63-18.48,17.78-19.03l25.4-2.05c1.18-.16,5.27-.39,5.27-3.85s-3.78-3.93-5.27-3.93h-15.89c-2.6,0-5.03,1.57-6.21,3.93l-20.13-.08c1.18-9.12,8.97-15.97,18.17-15.97h32.01c9.2,0,17.7,4.33,17.7,15.81s-8.49,14-17.7,14.87l-26.03,2.28c-1.26.08-5.27.94-5.27,4.4v.86Z"/> <path fill="none" stroke="#fff" stroke-miterlimit="10" d="M812.99,41.38c-1.18,9.2-8.97,16.04-18.17,16.04h-35.63c-9.2,0-16.99-6.84-18.17-15.96-.87-6.14-.87-12.35,0-18.48,1.18-9.12,8.97-15.97,18.17-15.97h35.63c9.2,0,16.99,6.84,18.17,15.97.79,6.13.86,12.35,0,18.4ZM792.46,26.27c-.63-3.23-3.46-5.51-6.76-5.51h-17.46c-3.22,0-6.06,2.28-6.69,5.51-.87,3.93-.79,7.94,0,11.88.63,3.23,3.46,5.51,6.76,5.51h17.38c3.3,0,6.13-2.28,6.76-5.51.79-3.93.79-7.94,0-11.88Z"/> <path fill="none" stroke="#fff" stroke-miterlimit="10" d="M691.04,97.56l48.53-.08v12.19l-68.35.08v-9.44c-.24-10.07,7.63-18.48,17.78-19.03l25.4-2.05c1.18-.16,5.27-.39,5.27-3.85s-3.78-3.93-5.27-3.93h-15.89c-2.6,0-5.03,1.57-6.21,3.93l-20.13-.08c1.18-9.12,8.97-15.97,18.17-15.97h32.01c9.2,0,17.7,4.33,17.7,15.81s-8.49,14-17.7,14.87l-26.03,2.28c-1.26.08-5.27.94-5.27,4.4v.86Z"/> <path fill="none" stroke="#fff" stroke-miterlimit="10" d="M812.87,94.81c0,11.48-8.49,14.94-17.7,14.94h-35.79c-9.2,0-16.99-6.84-18.17-16.04-.79-6.06-.79-12.27,0-18.4,1.18-9.12,8.97-15.97,18.17-15.97h34.61c9.2,0,16.99,6.84,18.17,15.97l-20.21.08c-1.1-2.36-3.54-3.78-6.14-3.7h-17.38c-3.22,0-6.06,2.28-6.68,5.51-.16.55-.24,1.18-.31,1.81h33.66c9.28,0,17.77,4.4,17.77,15.81ZM792.43,93.7c0-3.46-3.85-3.7-5.19-3.7h-25.8c.08.63.16,1.26.31,1.81.63,3.23,3.46,5.51,6.76,5.51h18.72c1.42,0,5.19-.16,5.19-3.62Z"/></svg>
@@ -2955,32 +2954,6 @@ gtag('config', 'G-31J8B84FHR');
     </div>
   </section>
 
-  <section class="sec aw2" id="awards" aria-labelledby="awards-title">
-    <div class="aw2-bg" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="sec-title">
-        <h2 id="awards-title"><span class="sr-only">The Awards</span><svg class="hsvg h-aw" viewBox="0 0 8527 750" style="--em:8.527;--hm:0.750" aria-hidden="true"><g class="fl"><path transform="translate(0 708) scale(1 -1)" d="M315 0V499H23V688H854V499H562V0Z"/><path transform="translate(832 708) scale(1 -1)" d="M74 0V688H321V444H688V688H935V0H688V255H321V0Z"/><path transform="translate(1796 708) scale(1 -1)" d="M74 0V688H809V517H322V428H742V266H322V171H817V0Z"/><path transform="translate(2856 708) scale(1 -1)" d="M8 0 341 688H613L946 0H681L640 91H303L263 0ZM378 262H565L517 378Q514 386 509.0 399.5Q504 413 498.0 430.0Q492 447 486.5 464.0Q481 481 476 495H469Q463 478 455.0 456.0Q447 434 439.5 413.0Q432 392 426 378Z"/><path transform="translate(3765 708) scale(1 -1)" d="M207 0 5 688H257L339 383Q346 359 351.0 336.0Q356 313 360.0 294.5Q364 276 366 265H373Q375 276 378.0 291.0Q381 306 384.0 322.0Q387 338 391.0 354.0Q395 370 398 383L476 688H777L854 383Q859 365 863.5 343.5Q868 322 872.0 301.0Q876 280 879 265H886Q888 277 891.5 292.0Q895 307 898.5 323.0Q902 339 906.0 354.5Q910 370 913 383L996 688H1225L1023 0H739L640 387Q636 404 631.5 421.0Q627 438 624.0 452.0Q621 466 619 474H612Q609 462 605.0 446.0Q601 430 597.5 414.5Q594 399 591 387L491 0Z"/><path transform="translate(4950 708) scale(1 -1)" d="M8 0 341 688H613L946 0H681L640 91H303L263 0ZM378 262H565L517 378Q514 386 509.0 399.5Q504 413 498.0 430.0Q492 447 486.5 464.0Q481 481 476 495H469Q463 478 455.0 456.0Q447 434 439.5 413.0Q432 392 426 378Z"/><path transform="translate(5859 708) scale(1 -1)" d="M74 0V688H670Q747 688 798.5 656.0Q850 624 876.0 572.0Q902 520 902 460Q902 391 871.5 337.5Q841 284 782 252L918 0H639L535 215H321V0ZM321 386H583Q611 386 630.0 403.5Q649 421 649 452Q649 473 640.0 487.5Q631 502 616.5 509.5Q602 517 583 517H321Z"/><path transform="translate(6757 708) scale(1 -1)" d="M74 0V688H474Q602 688 695.0 648.0Q788 608 838.0 531.0Q888 454 888 344Q888 234 838.0 157.0Q788 80 695.0 40.0Q602 0 474 0ZM321 171H459Q500 171 532.0 183.0Q564 195 587.0 216.5Q610 238 622.0 267.5Q634 297 634 333V357Q634 393 622.0 422.0Q610 451 587.0 472.5Q564 494 532.0 505.5Q500 517 459 517H321Z"/><path transform="translate(7645 708) scale(1 -1)" d="M468 -12Q379 -12 302.0 -1.5Q225 9 167.0 34.5Q109 60 76.0 105.5Q43 151 43 220Q43 222 43.0 225.5Q43 229 44 233H285Q284 229 284.0 225.5Q284 222 284 219Q284 189 304.0 173.0Q324 157 360.0 151.5Q396 146 443 146Q462 146 482.5 146.5Q503 147 522.5 149.5Q542 152 557.5 157.0Q573 162 582.5 170.5Q592 179 592 192Q592 210 569.5 220.0Q547 230 508.5 235.5Q470 241 422.5 246.0Q375 251 324.0 259.0Q273 267 225.5 281.5Q178 296 139.5 321.0Q101 346 78.5 385.0Q56 424 56 480Q56 540 87.5 582.0Q119 624 173.0 650.0Q227 676 297.0 688.0Q367 700 443 700Q521 700 589.5 688.5Q658 677 710.5 652.0Q763 627 793.0 586.5Q823 546 823 488V476H584V480Q584 500 571.0 515.5Q558 531 529.0 540.5Q500 550 453 550Q405 550 373.0 544.0Q341 538 325.5 527.5Q310 517 310 505Q310 487 332.5 477.0Q355 467 393.5 461.5Q432 456 479.5 451.0Q527 446 578.0 438.5Q629 431 676.5 417.5Q724 404 762.5 380.0Q801 356 823.5 319.0Q846 282 846 228Q846 143 796.5 90.0Q747 37 661.5 12.5Q576 -12 468 -12Z"/></g><g class="st"><path class="p" pathLength="1" style="--i:0" transform="translate(0 708) scale(1 -1)" d="M315 0V499H23V688H854V499H562V0Z"/><path class="p" pathLength="1" style="--i:1" transform="translate(832 708) scale(1 -1)" d="M74 0V688H321V444H688V688H935V0H688V255H321V0Z"/><path class="p" pathLength="1" style="--i:2" transform="translate(1796 708) scale(1 -1)" d="M74 0V688H809V517H322V428H742V266H322V171H817V0Z"/><path class="p" pathLength="1" style="--i:3" transform="translate(2856 708) scale(1 -1)" d="M8 0 341 688H613L946 0H681L640 91H303L263 0ZM378 262H565L517 378Q514 386 509.0 399.5Q504 413 498.0 430.0Q492 447 486.5 464.0Q481 481 476 495H469Q463 478 455.0 456.0Q447 434 439.5 413.0Q432 392 426 378Z"/><path class="p" pathLength="1" style="--i:4" transform="translate(3765 708) scale(1 -1)" d="M207 0 5 688H257L339 383Q346 359 351.0 336.0Q356 313 360.0 294.5Q364 276 366 265H373Q375 276 378.0 291.0Q381 306 384.0 322.0Q387 338 391.0 354.0Q395 370 398 383L476 688H777L854 383Q859 365 863.5 343.5Q868 322 872.0 301.0Q876 280 879 265H886Q888 277 891.5 292.0Q895 307 898.5 323.0Q902 339 906.0 354.5Q910 370 913 383L996 688H1225L1023 0H739L640 387Q636 404 631.5 421.0Q627 438 624.0 452.0Q621 466 619 474H612Q609 462 605.0 446.0Q601 430 597.5 414.5Q594 399 591 387L491 0Z"/><path class="p" pathLength="1" style="--i:5" transform="translate(4950 708) scale(1 -1)" d="M8 0 341 688H613L946 0H681L640 91H303L263 0ZM378 262H565L517 378Q514 386 509.0 399.5Q504 413 498.0 430.0Q492 447 486.5 464.0Q481 481 476 495H469Q463 478 455.0 456.0Q447 434 439.5 413.0Q432 392 426 378Z"/><path class="p" pathLength="1" style="--i:6" transform="translate(5859 708) scale(1 -1)" d="M74 0V688H670Q747 688 798.5 656.0Q850 624 876.0 572.0Q902 520 902 460Q902 391 871.5 337.5Q841 284 782 252L918 0H639L535 215H321V0ZM321 386H583Q611 386 630.0 403.5Q649 421 649 452Q649 473 640.0 487.5Q631 502 616.5 509.5Q602 517 583 517H321Z"/><path class="p" pathLength="1" style="--i:7" transform="translate(6757 708) scale(1 -1)" d="M74 0V688H474Q602 688 695.0 648.0Q788 608 838.0 531.0Q888 454 888 344Q888 234 838.0 157.0Q788 80 695.0 40.0Q602 0 474 0ZM321 171H459Q500 171 532.0 183.0Q564 195 587.0 216.5Q610 238 622.0 267.5Q634 297 634 333V357Q634 393 622.0 422.0Q610 451 587.0 472.5Q564 494 532.0 505.5Q500 517 459 517H321Z"/><path class="p" pathLength="1" style="--i:8" transform="translate(7645 708) scale(1 -1)" d="M468 -12Q379 -12 302.0 -1.5Q225 9 167.0 34.5Q109 60 76.0 105.5Q43 151 43 220Q43 222 43.0 225.5Q43 229 44 233H285Q284 229 284.0 225.5Q284 222 284 219Q284 189 304.0 173.0Q324 157 360.0 151.5Q396 146 443 146Q462 146 482.5 146.5Q503 147 522.5 149.5Q542 152 557.5 157.0Q573 162 582.5 170.5Q592 179 592 192Q592 210 569.5 220.0Q547 230 508.5 235.5Q470 241 422.5 246.0Q375 251 324.0 259.0Q273 267 225.5 281.5Q178 296 139.5 321.0Q101 346 78.5 385.0Q56 424 56 480Q56 540 87.5 582.0Q119 624 173.0 650.0Q227 676 297.0 688.0Q367 700 443 700Q521 700 589.5 688.5Q658 677 710.5 652.0Q763 627 793.0 586.5Q823 546 823 488V476H584V480Q584 500 571.0 515.5Q558 531 529.0 540.5Q500 550 453 550Q405 550 373.0 544.0Q341 538 325.5 527.5Q310 517 310 505Q310 487 332.5 477.0Q355 467 393.5 461.5Q432 456 479.5 451.0Q527 446 578.0 438.5Q629 431 676.5 417.5Q724 404 762.5 380.0Q801 356 823.5 319.0Q846 282 846 228Q846 143 796.5 90.0Q747 37 661.5 12.5Q576 -12 468 -12Z"/></g></svg><span class="ja" lang="ja">4つの主要アワード</span></h2>
-        
-      </div>
-      <div class="aw2-grid">
-        <article class="aw2-main">
-          <div class="aw2-hero"><span class="aw2-tag is-open">投票受付中</span><p class="aw2-big" aria-hidden="true"><span>Best<br> Film</span><span>Best<br> Film</span><span>Best<br> Film</span></p></div>
-          <div class="aw2-foot">
-            <div>
-              <h3><span class="aw2-bf">BEST FILM</span><span class="aw2-bfja" lang="ja">最優秀作品賞</span></h3>
-              <p lang="ja"><span class="nb">ノミネート5作品の中から、</span><span class="nb">みなさんの投票で選ばれます。</span></p><p class="aw2-period" lang="ja">投票期間：2026年11月16日（月）〜12月14日（月）18:00</p>
-            </div>
-            <a class="btn btn-glass is-strong has-chev" href="#nominees">ノミネート作品を見る</a>
-          </div>
-        </article>
-        <ul class="aw2-list">
-          <li><div class="aw2-thumb t1" aria-hidden="true"><span class="aw2-ltr">D</span></div><div><span class="aw2-tag">近日発表</span><h3 class="aw2-name">Best Director</h3><p class="aw2-ja" lang="ja">最優秀監督賞</p><p class="aw2-desc" lang="ja">革新的な演出に贈る賞。</p></div></li>
-          <li><div class="aw2-thumb t2" aria-hidden="true"><span class="aw2-ltr">A</span></div><div><span class="aw2-tag">近日発表</span><h3 class="aw2-name">Best Actor</h3><p class="aw2-ja" lang="ja">最優秀俳優賞</p><p class="aw2-desc" lang="ja">圧倒的な演技力に贈る賞。</p></div></li>
-          <li><div class="aw2-thumb t3" aria-hidden="true"><span class="aw2-ltr">U</span></div><div><span class="aw2-tag">近日発表</span><h3 class="aw2-name">Best SAMANSA User</h3><p class="aw2-ja" lang="ja">ベストSAMANSAユーザー賞</p><p class="aw2-desc" lang="ja"><span class="d-pc">年間で最も多くの作品数と視聴時間を記録したユーザーに贈る賞。</span><span class="d-sp">年間で最も多く視聴したユーザーに贈る賞。</span></p></div></li>
-        </ul>
-      </div>
-    </div>
-  </section>
 
   <section class="sec ev" id="event" aria-labelledby="event-title">
     <div class="wrap">
@@ -3033,6 +3006,32 @@ gtag('config', 'G-31J8B84FHR');
           </ol>
           <p class="evz-note">※時間は前後する可能性があります</p>
         </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec aw2" id="awards" aria-labelledby="awards-title">
+    <div class="aw2-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-title">
+        <h2 id="awards-title"><span class="sr-only">The Awards</span><svg class="hsvg h-aw" viewBox="0 0 8527 750" style="--em:8.527;--hm:0.750" aria-hidden="true"><g class="fl"><path transform="translate(0 708) scale(1 -1)" d="M315 0V499H23V688H854V499H562V0Z"/><path transform="translate(832 708) scale(1 -1)" d="M74 0V688H321V444H688V688H935V0H688V255H321V0Z"/><path transform="translate(1796 708) scale(1 -1)" d="M74 0V688H809V517H322V428H742V266H322V171H817V0Z"/><path transform="translate(2856 708) scale(1 -1)" d="M8 0 341 688H613L946 0H681L640 91H303L263 0ZM378 262H565L517 378Q514 386 509.0 399.5Q504 413 498.0 430.0Q492 447 486.5 464.0Q481 481 476 495H469Q463 478 455.0 456.0Q447 434 439.5 413.0Q432 392 426 378Z"/><path transform="translate(3765 708) scale(1 -1)" d="M207 0 5 688H257L339 383Q346 359 351.0 336.0Q356 313 360.0 294.5Q364 276 366 265H373Q375 276 378.0 291.0Q381 306 384.0 322.0Q387 338 391.0 354.0Q395 370 398 383L476 688H777L854 383Q859 365 863.5 343.5Q868 322 872.0 301.0Q876 280 879 265H886Q888 277 891.5 292.0Q895 307 898.5 323.0Q902 339 906.0 354.5Q910 370 913 383L996 688H1225L1023 0H739L640 387Q636 404 631.5 421.0Q627 438 624.0 452.0Q621 466 619 474H612Q609 462 605.0 446.0Q601 430 597.5 414.5Q594 399 591 387L491 0Z"/><path transform="translate(4950 708) scale(1 -1)" d="M8 0 341 688H613L946 0H681L640 91H303L263 0ZM378 262H565L517 378Q514 386 509.0 399.5Q504 413 498.0 430.0Q492 447 486.5 464.0Q481 481 476 495H469Q463 478 455.0 456.0Q447 434 439.5 413.0Q432 392 426 378Z"/><path transform="translate(5859 708) scale(1 -1)" d="M74 0V688H670Q747 688 798.5 656.0Q850 624 876.0 572.0Q902 520 902 460Q902 391 871.5 337.5Q841 284 782 252L918 0H639L535 215H321V0ZM321 386H583Q611 386 630.0 403.5Q649 421 649 452Q649 473 640.0 487.5Q631 502 616.5 509.5Q602 517 583 517H321Z"/><path transform="translate(6757 708) scale(1 -1)" d="M74 0V688H474Q602 688 695.0 648.0Q788 608 838.0 531.0Q888 454 888 344Q888 234 838.0 157.0Q788 80 695.0 40.0Q602 0 474 0ZM321 171H459Q500 171 532.0 183.0Q564 195 587.0 216.5Q610 238 622.0 267.5Q634 297 634 333V357Q634 393 622.0 422.0Q610 451 587.0 472.5Q564 494 532.0 505.5Q500 517 459 517H321Z"/><path transform="translate(7645 708) scale(1 -1)" d="M468 -12Q379 -12 302.0 -1.5Q225 9 167.0 34.5Q109 60 76.0 105.5Q43 151 43 220Q43 222 43.0 225.5Q43 229 44 233H285Q284 229 284.0 225.5Q284 222 284 219Q284 189 304.0 173.0Q324 157 360.0 151.5Q396 146 443 146Q462 146 482.5 146.5Q503 147 522.5 149.5Q542 152 557.5 157.0Q573 162 582.5 170.5Q592 179 592 192Q592 210 569.5 220.0Q547 230 508.5 235.5Q470 241 422.5 246.0Q375 251 324.0 259.0Q273 267 225.5 281.5Q178 296 139.5 321.0Q101 346 78.5 385.0Q56 424 56 480Q56 540 87.5 582.0Q119 624 173.0 650.0Q227 676 297.0 688.0Q367 700 443 700Q521 700 589.5 688.5Q658 677 710.5 652.0Q763 627 793.0 586.5Q823 546 823 488V476H584V480Q584 500 571.0 515.5Q558 531 529.0 540.5Q500 550 453 550Q405 550 373.0 544.0Q341 538 325.5 527.5Q310 517 310 505Q310 487 332.5 477.0Q355 467 393.5 461.5Q432 456 479.5 451.0Q527 446 578.0 438.5Q629 431 676.5 417.5Q724 404 762.5 380.0Q801 356 823.5 319.0Q846 282 846 228Q846 143 796.5 90.0Q747 37 661.5 12.5Q576 -12 468 -12Z"/></g><g class="st"><path class="p" pathLength="1" style="--i:0" transform="translate(0 708) scale(1 -1)" d="M315 0V499H23V688H854V499H562V0Z"/><path class="p" pathLength="1" style="--i:1" transform="translate(832 708) scale(1 -1)" d="M74 0V688H321V444H688V688H935V0H688V255H321V0Z"/><path class="p" pathLength="1" style="--i:2" transform="translate(1796 708) scale(1 -1)" d="M74 0V688H809V517H322V428H742V266H322V171H817V0Z"/><path class="p" pathLength="1" style="--i:3" transform="translate(2856 708) scale(1 -1)" d="M8 0 341 688H613L946 0H681L640 91H303L263 0ZM378 262H565L517 378Q514 386 509.0 399.5Q504 413 498.0 430.0Q492 447 486.5 464.0Q481 481 476 495H469Q463 478 455.0 456.0Q447 434 439.5 413.0Q432 392 426 378Z"/><path class="p" pathLength="1" style="--i:4" transform="translate(3765 708) scale(1 -1)" d="M207 0 5 688H257L339 383Q346 359 351.0 336.0Q356 313 360.0 294.5Q364 276 366 265H373Q375 276 378.0 291.0Q381 306 384.0 322.0Q387 338 391.0 354.0Q395 370 398 383L476 688H777L854 383Q859 365 863.5 343.5Q868 322 872.0 301.0Q876 280 879 265H886Q888 277 891.5 292.0Q895 307 898.5 323.0Q902 339 906.0 354.5Q910 370 913 383L996 688H1225L1023 0H739L640 387Q636 404 631.5 421.0Q627 438 624.0 452.0Q621 466 619 474H612Q609 462 605.0 446.0Q601 430 597.5 414.5Q594 399 591 387L491 0Z"/><path class="p" pathLength="1" style="--i:5" transform="translate(4950 708) scale(1 -1)" d="M8 0 341 688H613L946 0H681L640 91H303L263 0ZM378 262H565L517 378Q514 386 509.0 399.5Q504 413 498.0 430.0Q492 447 486.5 464.0Q481 481 476 495H469Q463 478 455.0 456.0Q447 434 439.5 413.0Q432 392 426 378Z"/><path class="p" pathLength="1" style="--i:6" transform="translate(5859 708) scale(1 -1)" d="M74 0V688H670Q747 688 798.5 656.0Q850 624 876.0 572.0Q902 520 902 460Q902 391 871.5 337.5Q841 284 782 252L918 0H639L535 215H321V0ZM321 386H583Q611 386 630.0 403.5Q649 421 649 452Q649 473 640.0 487.5Q631 502 616.5 509.5Q602 517 583 517H321Z"/><path class="p" pathLength="1" style="--i:7" transform="translate(6757 708) scale(1 -1)" d="M74 0V688H474Q602 688 695.0 648.0Q788 608 838.0 531.0Q888 454 888 344Q888 234 838.0 157.0Q788 80 695.0 40.0Q602 0 474 0ZM321 171H459Q500 171 532.0 183.0Q564 195 587.0 216.5Q610 238 622.0 267.5Q634 297 634 333V357Q634 393 622.0 422.0Q610 451 587.0 472.5Q564 494 532.0 505.5Q500 517 459 517H321Z"/><path class="p" pathLength="1" style="--i:8" transform="translate(7645 708) scale(1 -1)" d="M468 -12Q379 -12 302.0 -1.5Q225 9 167.0 34.5Q109 60 76.0 105.5Q43 151 43 220Q43 222 43.0 225.5Q43 229 44 233H285Q284 229 284.0 225.5Q284 222 284 219Q284 189 304.0 173.0Q324 157 360.0 151.5Q396 146 443 146Q462 146 482.5 146.5Q503 147 522.5 149.5Q542 152 557.5 157.0Q573 162 582.5 170.5Q592 179 592 192Q592 210 569.5 220.0Q547 230 508.5 235.5Q470 241 422.5 246.0Q375 251 324.0 259.0Q273 267 225.5 281.5Q178 296 139.5 321.0Q101 346 78.5 385.0Q56 424 56 480Q56 540 87.5 582.0Q119 624 173.0 650.0Q227 676 297.0 688.0Q367 700 443 700Q521 700 589.5 688.5Q658 677 710.5 652.0Q763 627 793.0 586.5Q823 546 823 488V476H584V480Q584 500 571.0 515.5Q558 531 529.0 540.5Q500 550 453 550Q405 550 373.0 544.0Q341 538 325.5 527.5Q310 517 310 505Q310 487 332.5 477.0Q355 467 393.5 461.5Q432 456 479.5 451.0Q527 446 578.0 438.5Q629 431 676.5 417.5Q724 404 762.5 380.0Q801 356 823.5 319.0Q846 282 846 228Q846 143 796.5 90.0Q747 37 661.5 12.5Q576 -12 468 -12Z"/></g></svg><span class="ja" lang="ja">4つの主要アワード</span></h2>
+        
+      </div>
+      <div class="aw2-grid">
+        <article class="aw2-main">
+          <div class="aw2-hero"><span class="aw2-tag is-open">投票受付中</span><p class="aw2-big" aria-hidden="true"><span>Best<br> Film</span><span>Best<br> Film</span><span>Best<br> Film</span></p></div>
+          <div class="aw2-foot">
+            <div>
+              <h3><span class="aw2-bf">BEST FILM</span><span class="aw2-bfja" lang="ja">最優秀作品賞</span></h3>
+              <p lang="ja"><span class="nb">ノミネート5作品の中から、</span><span class="nb">みなさんの投票で選ばれます。</span></p><p class="aw2-period" lang="ja">投票期間：2026年11月16日（月）〜12月14日（月）18:00</p>
+            </div>
+            <a class="btn btn-glass is-strong has-chev" href="#nominees">ノミネート作品を見る</a>
+          </div>
+        </article>
+        <ul class="aw2-list">
+          <li><div class="aw2-thumb t1" aria-hidden="true"><span class="aw2-ltr">D</span></div><div><span class="aw2-tag">近日発表</span><h3 class="aw2-name">Best Director</h3><p class="aw2-ja" lang="ja">最優秀監督賞</p><p class="aw2-desc" lang="ja">革新的な演出に贈る賞。</p></div></li>
+          <li><div class="aw2-thumb t2" aria-hidden="true"><span class="aw2-ltr">A</span></div><div><span class="aw2-tag">近日発表</span><h3 class="aw2-name">Best Actor</h3><p class="aw2-ja" lang="ja">最優秀俳優賞</p><p class="aw2-desc" lang="ja">圧倒的な演技力に贈る賞。</p></div></li>
+          <li><div class="aw2-thumb t3" aria-hidden="true"><span class="aw2-ltr">U</span></div><div><span class="aw2-tag">近日発表</span><h3 class="aw2-name">Best SAMANSA User</h3><p class="aw2-ja" lang="ja">ベストSAMANSAユーザー賞</p><p class="aw2-desc" lang="ja"><span class="d-pc">年間で最も多くの作品数と視聴時間を記録したユーザーに贈る賞。</span><span class="d-sp">年間で最も多く視聴したユーザーに贈る賞。</span></p></div></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -3265,8 +3264,8 @@ gtag('config', 'G-31J8B84FHR');
   // 予告編の画面（最初の画面）にいる間は投票バーを隠す
   { const th = document.querySelector('.theater');
     if (th) new IntersectionObserver(es => document.documentElement.classList.toggle('on-theater', es[0].intersectionRatio > .35), {threshold:[0,.35,.7,1]}).observe(th); }
-  { const end = document.querySelector('#event');
-    if (end) { const f = () => { const r = end.getBoundingClientRect(); document.documentElement.classList.toggle('on-end', r.top < innerHeight * .6 && r.bottom > 0); }; addEventListener('scroll', f, {passive:true}); addEventListener('resize', f); f(); } }
+  { const end = document.querySelector('.aw2');
+    if (end) new IntersectionObserver(es => document.documentElement.classList.toggle('on-end', es[0].intersectionRatio > .5), {threshold:[0,.5,1]}).observe(end); }
   // ノミネートカード：マウスを乗せると予告編が流れる（予告編の元データは扇のカードから）
   if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     document.querySelectorAll('.card').forEach(ch => {
@@ -3903,8 +3902,8 @@ gtag('config', 'G-31J8B84FHR');
     ['.theater', 'TRAILERS', '予告編'],
     ['.intro', 'HOW TO VOTE', '投票の流れ'],
     ['#nominees', 'THE NOMINEES', 'ノミネート作品'],
-    ['.aw2', 'THE AWARDS', 'アワード'],
     ['#event', 'THE EVENT', '授賞式イベント'],
+    ['.aw2', 'THE AWARDS', 'アワード'],
   ].filter(([s]) => document.querySelector(s));
   const btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'hb'; btn.setAttribute('aria-label', 'メニューを開く'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'hb-menu');
