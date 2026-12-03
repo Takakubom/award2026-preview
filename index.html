@@ -2608,61 +2608,38 @@ html.evn-open-now,html.evn-open-now body{overflow:hidden!important;overscroll-be
   .evz-map i{margin:8px auto 0}
 }
 .top-ticker{text-decoration:none;font-weight:500}.top-ticker b{font-weight:inherit;color:inherit;margin-right:14px}.top-ticker .tt-track{animation-duration:44s!important}@media (max-width:720px){.top-ticker .tt-track{animation-duration:37s!important}}.top-ticker .tt-track li::after{width:5px;height:5px;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.9);animation:ttBlink 1.6s ease-in-out infinite}@keyframes ttBlink{0%,100%{opacity:1}50%{opacity:.2;box-shadow:0 0 0 0 rgba(255,255,255,0)}}@media (prefers-reduced-motion:reduce){.top-ticker .tt-track li::after{animation:none}}
-/* THE EVENT：当日の内容（表彰式・トークショー・作品上映）。?evp=a〜e で見た目を切り替え（候補の比較用） */
-.evp{list-style:none;margin:calc(-1 * clamp(0px,1svh,16px)) auto clamp(20px,3.6svh,44px);padding:0;display:flex;justify-content:center;align-items:center;color:#fff}
-.evp li{display:flex;align-items:center;opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.evp li:nth-child(2){transition-delay:.12s}.evp li:nth-child(3){transition-delay:.24s}
-.ev.evp-on .evp li{opacity:1;transform:none}
-.evp i{font-style:normal}
-.evp-n,.evp-en{display:none}
-.evp-ja{font-weight:700}
-@media (prefers-reduced-motion:reduce){.evp li{opacity:1;transform:none;transition:none}}
-
-/* A：日本語だけの一行（／で区切る） */
-.evp.v-a .evp-ja{font-size:clamp(18px,1.6vw,24px);letter-spacing:.08em}
-.evp.v-a li+li::before{content:"";width:1px;height:1.1em;margin:0 clamp(16px,1.8vw,28px);background:rgba(255,255,255,.7);transform:rotate(22deg)}
-
-/* B：英字を大きく（アワードと同じ書体）、日本語を下に。縦線で区切る */
-.evp.v-b li{flex-direction:column;align-items:center;gap:8px;padding:0 clamp(18px,2.4vw,40px)}
-.evp.v-b li+li{border-left:1px solid rgba(255,255,255,.45)}
-.evp.v-b .evp-en{display:block;font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(17px,1.6vw,24px);line-height:1}
-.evp.v-b .evp-ja{font-size:clamp(11px,.85vw,13px);letter-spacing:.08em}
-
-/* C：番号つき。上に細い線、3つを均等に */
-.evp.v-c{width:min(760px,100%);align-items:stretch;border-top:1px solid rgba(255,255,255,.55)}
-.evp.v-c li{flex:1;flex-direction:column;align-items:flex-start;gap:6px;padding-top:14px}
-.evp.v-c li+li{padding-left:clamp(14px,2vw,28px)}
-.evp.v-c .evp-n{display:block;font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.1em;color:var(--cyan,#31DBF7)}
-.evp.v-c .evp-ja{font-size:clamp(17px,1.4vw,21px);letter-spacing:.06em;line-height:1.1}
-.evp.v-c .evp-en{display:block;order:3;font-family:var(--sans);font-weight:500;font-size:10px;letter-spacing:.1em;opacity:.75}
-
-/* D：「＋」でつなぐ（全部ある、が伝わる） */
-.evp.v-d .evp-ja{font-size:clamp(18px,1.6vw,24px);letter-spacing:.06em}
-.evp.v-d li+li::before{content:"+";font-family:var(--sans);font-weight:300;font-size:1.9em;line-height:1;margin:0 clamp(12px,1.4vw,22px);color:var(--cyan,#31DBF7);transform:translateY(-.06em)}
-
-/* E：白い枠線のタグ（中は透明） */
-.evp.v-e{gap:10px}
-.evp.v-e li{border:1px solid rgba(255,255,255,.85);border-radius:999px;padding:9px 20px 9px 18px;gap:9px}
-.evp.v-e li::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
-.evp.v-e .evp-ja{font-size:clamp(14px,1.1vw,16px);letter-spacing:.06em}
-
-@media (max-width:720px){
-  .evp{margin:4px 0 18px}
-  .evp.v-a .evp-ja,.evp.v-d .evp-ja{font-size:15px;letter-spacing:.04em}
-  .evp.v-a li+li::before{margin:0 11px}
-  .evp.v-d li+li::before{margin:0 7px;font-size:1.6em}
-  .evp.v-b{align-items:stretch}
-  .evp.v-b li{padding:0 10px;gap:6px;justify-content:flex-end}
-  .evp.v-b .evp-en{font-size:12px;text-align:center}
-  .evp.v-b .evp-ja{font-size:11px;letter-spacing:.02em}
-  .evp.v-c li{gap:4px;padding-top:10px}
-  .evp.v-c li+li{padding-left:10px}
-  .evp.v-c .evp-ja{font-size:14px;letter-spacing:.02em}
-  .evp.v-c .evp-en{font-size:8px;letter-spacing:.05em}
-  .evp.v-e{gap:6px}
-  .evp.v-e li{padding:7px 11px 7px 10px;gap:6px}
-  .evp.v-e li::before{width:5px;height:5px}
-  .evp.v-e .evp-ja{font-size:12.5px;letter-spacing:.02em}
+/* THE EVENT：当日の内容（表彰式・トークショー・作品上映）。THE AWARDS のタイルと同じ、色のグラデーション＋大きな英字のカード */
+.evp{list-style:none;margin:calc(-1 * clamp(0px,1svh,12px)) auto clamp(22px,3.6svh,44px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);width:min(1080px,100%)}
+.evp-c{position:relative;overflow:hidden;isolation:isolate;border-radius:14px;height:clamp(132px,18svh,176px);padding:16px 18px 16px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.evp-c:nth-child(2){transition-delay:.12s}.evp-c:nth-child(3){transition-delay:.24s}
+.ev.evp-on .evp-c{opacity:1;transform:none}
+.evp-bg{position:absolute;inset:-24px;z-index:-2;filter:blur(12px) saturate(1.15);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.evp-c::after{content:"";position:absolute;inset:0;z-index:-1;background:url("img/c7dd0b28230c25ff.png") repeat;background-size:180px;mix-blend-mode:overlay;opacity:.2;pointer-events:none}
+.c1 .evp-bg{background:radial-gradient(60% 70% at 18% 25%,#FF6FB5 0%,transparent 70%),radial-gradient(55% 70% at 85% 75%,#FF8A5B 0%,transparent 72%),radial-gradient(70% 80% at 70% 10%,#FFD25A 0%,transparent 70%),#9A7BFF}
+.c2 .evp-bg{background:radial-gradient(60% 70% at 22% 80%,#9A7BFF 0%,transparent 70%),radial-gradient(55% 70% at 80% 20%,#31DBF7 0%,transparent 70%),radial-gradient(60% 70% at 85% 90%,#FF6FB5 0%,transparent 72%),#4B57FF}
+.c3 .evp-bg{background:radial-gradient(60% 70% at 18% 20%,#C6E632 0%,transparent 70%),radial-gradient(55% 70% at 82% 30%,#FF8A5B 0%,transparent 72%),radial-gradient(65% 70% at 50% 95%,#31DBF7 0%,transparent 72%),#FF6FB5}
+.ev.evp-on .evp-c .evp-bg{animation:evpDrift 14s ease-in-out infinite alternate}
+.evp-c:nth-child(2) .evp-bg{animation-delay:-5s!important}.evp-c:nth-child(3) .evp-bg{animation-delay:-9s!important}
+@keyframes evpDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(14px,-10px) scale(1.08)}}
+.evp-big{position:absolute;left:-.05em;top:-.16em;z-index:-1;font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.05em;line-height:1;font-size:clamp(54px,5.6vw,84px);color:#fff;mix-blend-mode:soft-light;opacity:1;white-space:nowrap}
+.evp-top{position:absolute;top:14px;right:14px;font-size:0!important;display:none;align-items:center;gap:10px;font-family:var(--sans);font-weight:600;font-size:10.5px;letter-spacing:.12em;line-height:1}
+.evp-top i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.8);font-size:10px;letter-spacing:0}
+.evp-txt{display:flex;flex-direction:column;gap:6px;text-align:left}
+.evp-txt b{font-size:clamp(19px,1.6vw,23px);font-weight:700;letter-spacing:.05em;line-height:1.15}
+.evp-txt span{font-size:12px;line-height:1.5;letter-spacing:.02em;opacity:.95}
+@media (hover:hover){.evp-c:hover .evp-bg{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.evp-c{opacity:1;transform:none;transition:none}.ev .evp-c .evp-bg{animation:none!important}}
+/* タブレット〜スマホ：AWARDS のスマホと同じ、横長の行を縦に並べる */
+@media (max-width:900px){
+  .evp{grid-template-columns:minmax(0,1fr);gap:8px;margin:2px 0 20px}
+  .evp-c{height:auto;min-height:82px;padding:13px 14px 13px 16px;justify-content:center}
+  .evp-top{position:absolute;top:12px;right:14px;font-size:0;gap:0}
+  .evp-top i{width:22px;height:22px;font-size:9px}
+  .evp-txt{gap:4px;padding-right:30px}
+  .evp-txt b{font-size:17px}
+  .evp-txt span{font-size:11.5px;line-height:1.45}
+  .evp-big{display:none}
+  .evp-top{display:flex;top:50%;right:14px;transform:translateY(-50%)}
 }
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-31J8B84FHR"></script>
@@ -3017,9 +2994,9 @@ gtag('config', 'G-31J8B84FHR');
         <h2 id="event-title"><span class="sr-only">The Event</span><svg class="hsvg h-ev" viewBox="0 0 7217 750" style="--em:7.217;--hm:0.750" aria-hidden="true"><g class="fl"><path transform="translate(0 708) scale(1 -1)" d="M315 0V499H23V688H854V499H562V0Z"/><path transform="translate(832 708) scale(1 -1)" d="M74 0V688H321V444H688V688H935V0H688V255H321V0Z"/><path transform="translate(1796 708) scale(1 -1)" d="M74 0V688H809V517H322V428H742V266H322V171H817V0Z"/><path transform="translate(2856 708) scale(1 -1)" d="M74 0V688H809V517H322V428H742V266H322V171H817V0Z"/><path transform="translate(3671 708) scale(1 -1)" d="M343 0 8 688H282L408 399Q415 384 426.0 355.5Q437 327 449.0 295.5Q461 264 470 238H477Q485 261 496.0 291.0Q507 321 518.5 350.0Q530 379 539 399L667 688H930L595 0Z"/><path transform="translate(4563 708) scale(1 -1)" d="M74 0V688H809V517H322V428H742V266H322V171H817V0Z"/><path transform="translate(5378 708) scale(1 -1)" d="M74 0V688H289L629 401Q635 396 646.0 386.0Q657 376 669.0 365.0Q681 354 691 345H701Q701 359 701.0 382.5Q701 406 701 428V688H933V0H720L397 271Q376 288 352.5 309.0Q329 330 315 343H306Q306 329 306.0 303.5Q306 278 306 252V0Z"/><path transform="translate(6340 708) scale(1 -1)" d="M315 0V499H23V688H854V499H562V0Z"/></g><g class="st"><path class="p" pathLength="1" style="--i:0" transform="translate(0 708) scale(1 -1)" d="M315 0V499H23V688H854V499H562V0Z"/><path class="p" pathLength="1" style="--i:1" transform="translate(832 708) scale(1 -1)" d="M74 0V688H321V444H688V688H935V0H688V255H321V0Z"/><path class="p" pathLength="1" style="--i:2" transform="translate(1796 708) scale(1 -1)" d="M74 0V688H809V517H322V428H742V266H322V171H817V0Z"/><path class="p" pathLength="1" style="--i:3" transform="translate(2856 708) scale(1 -1)" d="M74 0V688H809V517H322V428H742V266H322V171H817V0Z"/><path class="p" pathLength="1" style="--i:4" transform="translate(3671 708) scale(1 -1)" d="M343 0 8 688H282L408 399Q415 384 426.0 355.5Q437 327 449.0 295.5Q461 264 470 238H477Q485 261 496.0 291.0Q507 321 518.5 350.0Q530 379 539 399L667 688H930L595 0Z"/><path class="p" pathLength="1" style="--i:5" transform="translate(4563 708) scale(1 -1)" d="M74 0V688H809V517H322V428H742V266H322V171H817V0Z"/><path class="p" pathLength="1" style="--i:6" transform="translate(5378 708) scale(1 -1)" d="M74 0V688H289L629 401Q635 396 646.0 386.0Q657 376 669.0 365.0Q681 354 691 345H701Q701 359 701.0 382.5Q701 406 701 428V688H933V0H720L397 271Q376 288 352.5 309.0Q329 330 315 343H306Q306 329 306.0 303.5Q306 278 306 252V0Z"/><path class="p" pathLength="1" style="--i:7" transform="translate(6340 708) scale(1 -1)" d="M315 0V499H23V688H854V499H562V0Z"/></g></svg><span class="ja" lang="ja">授賞式イベント</span></h2>
       </div>
       <ul class="evp" aria-label="当日の内容">
-        <li><i class="evp-n">01</i><span class="evp-en">AWARD CEREMONY</span><b class="evp-ja">アワード表彰式</b></li>
-        <li><i class="evp-n">02</i><span class="evp-en">TALK SHOW</span><b class="evp-ja">トークショー</b></li>
-        <li><i class="evp-n">03</i><span class="evp-en">SCREENING</span><b class="evp-ja">作品上映</b></li>
+        <li class="evp-c c1"><span class="evp-bg" aria-hidden="true"></span><span class="evp-big" aria-hidden="true">AWARD</span><span class="evp-top"><i>01</i>AWARD CEREMONY</span><span class="evp-txt"><b>アワード表彰式</b><span>4つのアワードの受賞作・受賞者を、会場で発表・表彰。</span></span></li>
+        <li class="evp-c c2"><span class="evp-bg" aria-hidden="true"></span><span class="evp-big" aria-hidden="true">TALK</span><span class="evp-top"><i>02</i>TALK SHOW</span><span class="evp-txt"><b>トークショー</b><span>作品づくりの裏側を語る、ここだけのトーク。</span></span></li>
+        <li class="evp-c c3"><span class="evp-bg" aria-hidden="true"></span><span class="evp-big" aria-hidden="true">CINEMA</span><span class="evp-top"><i>03</i>SCREENING</span><span class="evp-txt"><b>作品上映</b><span>まだ配信されていない3作品を、ひと足先にスクリーンで。</span></span></li>
       </ul>
 
       <dialog class="evn" id="event-notes" aria-labelledby="evn-title" lang="ja">
@@ -4627,6 +4604,5 @@ gtag('config', 'G-31J8B84FHR');
   const f = () => { const r = sec.getBoundingClientRect(); if (r.top < innerHeight * .7 && r.bottom > 0) { sec.classList.add('evp-on'); removeEventListener('scroll', f); } };
   addEventListener('scroll', f, {passive:true}); f(); })();
 </script>
-<script>(() => { const v = (new URLSearchParams(location.search).get('evp') || 'b').toLowerCase(); const u = document.querySelector('.evp'); if (u) u.classList.add('v-' + (/^[a-e]$/.test(v) ? v : 'b')); })();</script>
 </body>
 </html>
