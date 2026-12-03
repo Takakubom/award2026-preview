@@ -2433,7 +2433,7 @@ html.pl-open{overflow:hidden}
 .evz-tt li{display:grid;grid-template-columns:clamp(88px,8vw,120px) minmax(0,1fr);gap:12px;align-items:baseline;padding:clamp(6px,1.2svh,11px) 0;border-bottom:1px solid rgba(255,255,255,.45)}
 .evz-t{font-family:var(--display);font-stretch:125%;font-weight:900;letter-spacing:-.02em;font-size:clamp(14px,min(1.25vw,2.3svh),18px);color:#fff;white-space:nowrap}
 .evz-n{font-family:var(--jp);font-weight:700;font-size:clamp(13px,min(1.1vw,2svh),15px);color:#fff}
-.evz-n em{font-style:normal;margin-left:8px;font-size:10px;padding:3px 6px;background:var(--lime);color:var(--ink);vertical-align:1px}
+.evz-n em{font-style:normal;margin-left:8px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.85);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);vertical-align:1px}
 .evz-tt li.is-pop .evz-t{font-size:clamp(12px,min(1vw,2svh),15px)}
 .evz-note{margin:10px 0 0;font-family:var(--jp);font-size:10.5px;color:#fff}
 @media (max-width:900px){
@@ -2643,7 +2643,8 @@ html.evn-open-now,html.evn-open-now body{overflow:hidden!important;overscroll-be
   #event .evz-l{align-items:center}
   #event .evz-l > *{width:min(320px,100%)}
   #event .evz-l .evz-h{margin-bottom:clamp(4px,1svh,10px)!important;padding-bottom:6px}
-  #event .evz-l > p:not(.evz-h){text-align:center}
+  #event .evz-l,#event .evz-l > *,#event .evz-l .evz-h{text-align:left!important}
+  #event .evz-l .evz-date{display:block;justify-content:flex-start}
   #event .evz-l .evz-date{font-size:clamp(30px,5.4svh,40px)!important;line-height:1.05}
   #event .evz .evy-rows{margin-top:clamp(4px,1svh,10px);border-top:0}
   #event .evz .evy-rows > div{grid-template-columns:76px minmax(0,1fr)!important;justify-items:start!important;text-align:left;gap:6px!important;padding:clamp(3px,.8svh,6px) 0!important;border-bottom:0}
@@ -3060,8 +3061,7 @@ gtag('config', 'G-31J8B84FHR');
             <li style="--i:1" class="is-main"><span class="evz-t">13:00</span><span class="evz-n">授賞式</span></li>
             <li style="--i:2"><span class="evz-t"></span><span class="evz-n">トークショー</span></li>
             <li style="--i:3"><span class="evz-t"></span><span class="evz-n">上映（3作品）</span></li>
-            <li style="--i:4"><span class="evz-t">15:00</span><span class="evz-n">終了予定</span></li>
-            <li style="--i:5" class="is-pop"><span class="evz-t">15:00–19:00</span><span class="evz-n">公式グッズPOPUP<em>入場無料</em></span></li>
+            <li style="--i:4" class="is-pop"><span class="evz-t">15:00–19:00</span><span class="evz-n">公式グッズPOPUP<em>入場無料</em></span></li>
           </ol>
           <p class="evz-note">※時間は前後する可能性があります</p>
         </div>
