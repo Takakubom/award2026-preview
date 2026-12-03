@@ -2613,13 +2613,13 @@ html.evn-open-now,html.evn-open-now body{overflow:hidden!important;overscroll-be
 .ev.evp-on .evcopy{opacity:1;transform:none}
 .evcopy p{margin:0;word-break:auto-phrase}
 .evcopy-lead{font-weight:700;font-size:clamp(19px,1.6vw,24px);letter-spacing:.08em;line-height:1.5}
-.evcopy-body{margin-top:10px!important;font-weight:500;font-size:clamp(13px,1vw,15px);letter-spacing:.06em;line-height:1.85}
+.evcopy-body{margin-top:10px!important;font-weight:500;font-size:clamp(12px,.88vw,13.5px);letter-spacing:.06em;line-height:1.85}
 .evcopy-br{display:none}
 @media (prefers-reduced-motion:reduce){.evcopy{opacity:1;transform:none;transition:none}}
 @media (max-width:720px){
   .evcopy{margin:16px 0 22px}
   .evcopy-lead{font-size:clamp(14px,4.1vw,16px);letter-spacing:.02em;white-space:nowrap}
-  .evcopy-body{margin-top:8px!important;font-size:12.5px;letter-spacing:.03em;line-height:1.8}
+  .evcopy-body{margin-top:8px!important;font-size:11.5px;letter-spacing:.03em;line-height:1.8}
   .evcopy-br{display:inline}
   /* リード文が入った分、トロフィーを小さく・すき間を詰める */
   .ev .evz .trophy{--w:clamp(56px,9.5svh,88px)}
@@ -2643,7 +2643,7 @@ html.evn-open-now,html.evn-open-now body{overflow:hidden!important;overscroll-be
   #event .evz-l{align-items:center}
   #event .evz-l > *{width:min(320px,100%)}
   #event .evz-l .evz-h{margin-bottom:clamp(4px,1svh,10px)!important;padding-bottom:6px}
-  #event .evz-l > p:not(.evz-h){text-align:center}
+  #event .evz-l > p:not(.evz-h){text-align:left}
   #event .evz-l .evz-h{text-align:left!important}
   #event .evz-l .evz-date{font-size:clamp(30px,5.4svh,40px)!important;line-height:1.05}
   #event .evz .evy-rows{margin-top:clamp(4px,1svh,10px);border-top:0}
@@ -2666,6 +2666,10 @@ html.evn-open-now,html.evn-open-now body{overflow:hidden!important;overscroll-be
 }
 /* PC：トロフィーを 0.9 倍に */
 @media (min-width:901px){#event .evz .trophy{--w:calc(var(--tw) * .9)}}
+/* チケットを購入する：後ろの KV の色が透けて濁らないよう、半透明をやめて落ち着いた濃い色に。光の反射と「›」の薄さも外す */
+#event [data-ticket]{background:rgba(3,25,27,.86)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#event [data-ticket]::before{display:none!important}
+#event [data-ticket]::after{opacity:1!important}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-31J8B84FHR"></script>
 <script>
