@@ -2670,6 +2670,13 @@ html.evn-open-now,html.evn-open-now body{overflow:hidden!important;overscroll-be
 #event [data-ticket]{background:rgba(3,25,27,.86)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #event [data-ticket]::before{display:none!important}
 #event [data-ticket]::after{opacity:1!important}
+/* 投票後のポップアップ：メール登録のかわりに、チケット購入のボタン */
+.ty-mail.is-ticket .ty-mail-f,.ty-mail.is-ticket .ty-mail-err,.ty-mail.is-ticket .ty-mail-note,.ty-mail.is-ticket .ty-mail-done{display:none!important}
+.ty-tk-buy{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin:10px 0 0;min-height:42px;border:0;border-radius:999px;background:var(--cyan,#31DBF7);color:#03191b;font-family:var(--jp);font-weight:700;font-size:14px;letter-spacing:.04em;text-decoration:none;cursor:pointer}
+.ty-tk-buy::after{content:"";width:6px;height:6px;border-top:1.6px solid currentColor;border-right:1.6px solid currentColor;transform:rotate(45deg);margin-left:2px}
+.ty-tk-buy:hover{filter:brightness(1.07)}
+.ty-tk-buy:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:720px){.ty-tk-buy{margin-top:12px;min-height:44px}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-31J8B84FHR"></script>
 <script>
@@ -4170,13 +4177,20 @@ gtag('config', 'G-31J8B84FHR');
   s.className = 'ty-mail'; s.noValidate = true;
   s.innerHTML = `<div class="tk">
       <div class="tk-stub" role="img" aria-label="2026年12月20日 日曜日"><span class="tk-m" aria-hidden="true">2026</span><span class="tk-d" aria-hidden="true">12.20</span><span class="tk-w" aria-hidden="true">SUN</span></div>
-      <div class="tk-main"><p class="tk-k">招待状</p><p class="tk-h"><span class="tk-h1">SAMANSA AWARD 2026</span><br>イベント開催決定<span class="tk-e" aria-hidden="true">🏆</span></p><p class="tk-s">時間や会場などの詳細を、<br>メールでいち早くお知らせします。</p></div>
+      <div class="tk-main"><p class="tk-k">招待状</p><p class="tk-h"><span class="tk-h1">SAMANSA AWARD 2026</span><br>イベント開催決定<span class="tk-e" aria-hidden="true">🏆</span></p><p class="tk-s">授賞式・トークショー・作品上映。<br>12/20（日）表参道で開催します。</p></div>
     </div>
     <div class="ty-mail-f"><input class="ty-mail-in" type="email" name="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="メールアドレス" aria-label="メールアドレス" required><input class="ty-mail-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="ty-btn ty-mail-b" type="submit">案内を受け取る</button></div>
     <p class="ty-mail-err" role="alert"></p>
     <p class="ty-mail-note">アドレスはイベントのご案内にのみ使います。<a href="https://about.samansa.com/privacypolicy" target="_blank" rel="noopener">プライバシーポリシー</a></p>
     <p class="ty-mail-done" role="status"><span>登録しました。続報をお待ちください。</span></p>`;
   card.after(s);
+  // メール登録の欄は使わない（隠す）。かわりにチケット購入のボタンを置く
+  s.classList.add('is-ticket');
+  const buy = document.createElement('a');
+  buy.className = 'ty-btn ty-tk-buy'; buy.href = 'https://shop.samansa.com/products/samansa-award-2026-ticket'; buy.target = '_blank'; buy.rel = 'noopener';
+  buy.textContent = 'チケットを購入する';
+  buy.addEventListener('click', () => { window.__sfaTrack && window.__sfaTrack('ticket_click'); });
+  s.querySelector('.tk').after(buy);
   const send = async email => {
     const MSG = { bad_email: 'メールアドレスを確かめてください。', vote_first: '投票した後に登録できます。ページを読み込み直してください。',
       rate_limited: '操作が続いたため、1 分ほどしてから、もう一度お試しください。',
