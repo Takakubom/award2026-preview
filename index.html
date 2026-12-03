@@ -2636,10 +2636,32 @@ html.evn-open-now,html.evn-open-now body{overflow:hidden!important;overscroll-be
   #event .evcopy{grid-row:3;margin:14px 0 0!important}
   #event .evz{display:contents}
   #event .evz-c{grid-row:4;justify-content:center;gap:clamp(14px,2.6svh,22px)!important;margin-top:clamp(14px,3svh,30px);padding:0}
-  #event .evz .trophy{--w:clamp(44px,7.2svh,78px)}
+  #event .evz .trophy{--w:clamp(48px,7.9svh,86px)}
   #event .evz-spact{gap:8px!important}
   #event .evz-l{grid-row:7;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;height:100svh;padding:calc(var(--hh,60px) + 12px) 0 calc(var(--vb,84px) + 12px)}
-  #event .evz-r{display:none}
+  /* 2 画面目：開催概要の下にタイムテーブル（スマホでは JS で .evz-r を .evz-l の中へ移す）。どちらも「ラベル左・内容右」の同じ幅で詰めて並べる */
+  #event .evz-l{align-items:center}
+  #event .evz-l > *{width:min(320px,100%)}
+  #event .evz-l .evz-h{margin-bottom:clamp(4px,1svh,10px)!important;padding-bottom:6px}
+  #event .evz-l > p:not(.evz-h){text-align:center}
+  #event .evz-l .evz-date{font-size:clamp(30px,5.4svh,40px)!important;line-height:1.05}
+  #event .evz .evy-rows{margin-top:clamp(4px,1svh,10px);border-top:0}
+  #event .evz .evy-rows > div{grid-template-columns:76px minmax(0,1fr)!important;justify-items:start!important;text-align:left;gap:6px!important;padding:clamp(3px,.8svh,6px) 0!important;border-bottom:0}
+  #event .evz .evy-rows dd{justify-content:flex-start!important;font-size:15px}
+  #event .evz-map{align-items:flex-start!important}
+  #event .evz-map i{margin:2px 0 0!important}
+  #event .evz-l .evz-r{display:block!important;margin-top:clamp(12px,2.6svh,24px)}
+  #event .evz-l .evz-tt{width:100%;margin:0;padding-left:0;text-align:left}
+  #event .evz-l .evz-tt li{grid-template-columns:76px minmax(0,1fr);gap:6px;padding:clamp(2px,.6svh,6px) 0 clamp(2px,.6svh,6px) 22px;border-bottom:0}
+  #event .evz-l .evz-tt li::before{left:0;top:calc(clamp(2px,.6svh,6px) + 10px)}
+  #event .evz-l .evz-tt li::after{left:-4px;top:calc(clamp(2px,.6svh,6px) + 10px)}
+  #event .evz-l .evz-tt li.is-main::before{left:-1px}
+  #event .evz-l .evz-line{left:3px}
+  #event .evz-l .evz-t{font-size:14px}
+  #event .evz-l .evz-n{font-size:14px}
+  #event .evz-l .evz-tt li.is-pop .evz-t{font-size:12px;white-space:nowrap}
+  #event .evz-l .evz-n em{display:inline-block!important;margin:0 0 0 6px!important;vertical-align:1px}
+  #event .evz-l .evz-note{text-align:left;margin-top:4px;padding-left:22px}
 }
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-31J8B84FHR"></script>
@@ -4603,6 +4625,15 @@ gtag('config', 'G-31J8B84FHR');
 (() => { const sec = document.getElementById('event'); if (!sec) return;
   const f = () => { const r = sec.getBoundingClientRect(); if (r.top < innerHeight * .7 && r.bottom > 0) { sec.classList.add('evp-on'); removeEventListener('scroll', f); } };
   addEventListener('scroll', f, {passive:true}); f(); })();
+</script>
+<script>
+// スマホでは、タイムテーブルを開催概要の画面（THE EVENT の 2 画面目）に入れる。PC・タブレットでは元の右の列へ戻す
+(() => {
+  const l = document.querySelector('#event .evz-l'), r = document.querySelector('#event .evz-r'); if (!l || !r) return;
+  const home = r.parentNode, mq = matchMedia('(max-width:720px)');
+  const put = () => { if (mq.matches) { if (r.parentNode !== l) l.appendChild(r); } else if (r.parentNode !== home) home.appendChild(r); dispatchEvent(new Event('resize')); };
+  mq.addEventListener('change', put); put();
+})();
 </script>
 </body>
 </html>
