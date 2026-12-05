@@ -2674,9 +2674,8 @@ html.evn-open-now,html.evn-open-now body{overflow:hidden!important;overscroll-be
 .ty-tk-buy:hover{filter:brightness(1.07)}
 .ty-tk-buy:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (max-width:720px){.ty-tk-buy{margin-top:12px;min-height:44px}}
-/* ヘッダー右上の「投票する」（スマホはカゴのアイコン）の点は点滅させない（点だけ残す） */
-.site-header .live-dot,.site-header .live-dot::after,.th-vote .live-dot,.th-vote .live-dot::after{animation:none!important}
-.site-header .live-dot::after,.th-vote .live-dot::after{display:none!important}
+/* 「投票する」（ヘッダー右上・スマホのカゴ・最初の画面）の青い点は出さない */
+.site-header .live-dot,.th-vote .live-dot{display:none!important}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-31J8B84FHR"></script>
 <script>
