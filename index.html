@@ -2604,7 +2604,7 @@ html.evn-open-now,html.evn-open-now body{overflow:hidden!important;overscroll-be
   .evz-map{display:flex;flex-direction:column;align-items:center}
   .evz-map i{margin:8px auto 0}
 }
-.top-ticker{text-decoration:none;font-weight:500}.top-ticker b{font-weight:inherit;color:inherit;margin-right:14px}.top-ticker .tt-track{animation-duration:44s!important}@media (max-width:720px){.top-ticker .tt-track{animation-duration:37s!important}}.top-ticker .tt-track li::after{width:5px;height:5px;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.9);animation:ttBlink 1.6s ease-in-out infinite}@keyframes ttBlink{0%,100%{opacity:1}50%{opacity:.2;box-shadow:0 0 0 0 rgba(255,255,255,0)}}@media (prefers-reduced-motion:reduce){.top-ticker .tt-track li::after{animation:none}}
+.top-ticker{text-decoration:none;font-weight:500}.top-ticker b{font-weight:inherit;color:inherit;margin-right:14px}.top-ticker .tt-track{animation-duration:66s!important}@media (max-width:720px){.top-ticker .tt-track{animation-duration:55s!important}}.top-ticker .tt-track li::after{width:5px;height:5px;background:var(--cyan,#31DBF7);box-shadow:0 0 6px 1px rgba(49,219,247,.9);animation:ttBlink 1.6s ease-in-out infinite}@keyframes ttBlink{0%,100%{opacity:1}50%{opacity:.25;box-shadow:0 0 0 0 rgba(49,219,247,0)}}@media (prefers-reduced-motion:reduce){.top-ticker .tt-track li::after{animation:none}}
 /* THE EVENT：見出しの下のリード文 */
 .evcopy{margin:clamp(4px,1svh,12px) auto clamp(22px,3.6svh,44px);max-width:760px;text-align:center;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .9s ease .15s,transform .9s cubic-bezier(.2,.7,.2,1) .15s}
 .ev.evp-on .evcopy{opacity:1;transform:none}
@@ -2674,6 +2674,9 @@ html.evn-open-now,html.evn-open-now body{overflow:hidden!important;overscroll-be
 .ty-tk-buy:hover{filter:brightness(1.07)}
 .ty-tk-buy:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (max-width:720px){.ty-tk-buy{margin-top:12px;min-height:44px}}
+/* ヘッダー右上の「投票する」（スマホはカゴのアイコン）の点は点滅させない（点だけ残す） */
+.site-header .live-dot,.site-header .live-dot::after,.th-vote .live-dot,.th-vote .live-dot::after{animation:none!important}
+.site-header .live-dot::after,.th-vote .live-dot::after{display:none!important}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-31J8B84FHR"></script>
 <script>
@@ -2706,7 +2709,7 @@ gtag('config', 'G-31J8B84FHR');
 </head>
 <body>
 
-<a class="top-ticker" href="#event" aria-label="授賞式イベント 12月20日（日）開催決定。詳しく見る"><div class="tt-view" aria-hidden="true"><ul class="tt-track"><li><b>授賞式イベント 12.20（日）開催決定！</b>表参道で、未公開作品の上映やトークショーも</li><li><b>授賞式イベント 12.20（日）開催決定！</b>表参道で、未公開作品の上映やトークショーも</li><li><b>授賞式イベント 12.20（日）開催決定！</b>表参道で、未公開作品の上映やトークショーも</li></ul><ul class="tt-track"><li><b>授賞式イベント 12.20（日）開催決定！</b>表参道で、未公開作品の上映やトークショーも</li><li><b>授賞式イベント 12.20（日）開催決定！</b>表参道で、未公開作品の上映やトークショーも</li><li><b>授賞式イベント 12.20（日）開催決定！</b>表参道で、未公開作品の上映やトークショーも</li></ul></div></a><header class="site-header">
+<a class="top-ticker" href="#event" aria-label="年に一度のショート映画の祭典。12月20日（日）表参道にて授賞式開催決定。未公開作品の上映や監督によるトークショーも。詳しく見る"><div class="tt-view" aria-hidden="true"><ul class="tt-track"><li><b>【年に一度のショート映画の祭典】12.20(日) 表参道にて授賞式開催決定！</b>未公開作品の上映や監督によるトークショーも🏆</li><li><b>【年に一度のショート映画の祭典】12.20(日) 表参道にて授賞式開催決定！</b>未公開作品の上映や監督によるトークショーも🏆</li><li><b>【年に一度のショート映画の祭典】12.20(日) 表参道にて授賞式開催決定！</b>未公開作品の上映や監督によるトークショーも🏆</li></ul><ul class="tt-track"><li><b>【年に一度のショート映画の祭典】12.20(日) 表参道にて授賞式開催決定！</b>未公開作品の上映や監督によるトークショーも🏆</li><li><b>【年に一度のショート映画の祭典】12.20(日) 表参道にて授賞式開催決定！</b>未公開作品の上映や監督によるトークショーも🏆</li><li><b>【年に一度のショート映画の祭典】12.20(日) 表参道にて授賞式開催決定！</b>未公開作品の上映や監督によるトークショーも🏆</li></ul></div></a><header class="site-header">
   <div class="wrap">
     <a class="hd-logo" href="#theater" aria-label="SAMANSA AWARD 2026"><img src="img/fa89602d2ab6ad08.svg" alt="SAMANSA AWARD 2026" width="183" height="26"></a>
     <nav class="nav" aria-label="ページ内">
