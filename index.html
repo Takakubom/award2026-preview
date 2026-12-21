@@ -2810,7 +2810,7 @@ html.sfi-wait .sfree .sfree-in,html.sfi-wait .sfree .sfree-bg{visibility:hidden}
 /* 賞が 2 つになったので：PC は右の列を左の BEST FILM（画像〜説明）と同じ高さにし、2 行で分ける。写真を大きく */
 @media (min-width:861px) and (min-aspect-ratio:4/5){
   html body .aw2-list{align-self:stretch;align-content:stretch;grid-template-rows:1fr 1fr;border-top:0}
-  html body .aw2-list li{grid-template-columns:clamp(110px,min(11vw,19svh),180px) minmax(0,1fr)!important;gap:clamp(18px,2vw,30px)!important;align-items:center!important;padding:0!important;border-bottom:0!important}
+  html body .aw2-list li{grid-template-columns:clamp(130px,min(15vw,26svh),250px) minmax(0,1fr)!important;gap:clamp(22px,2.4vw,36px)!important;align-items:center!important;padding:0!important;border-bottom:0!important}
   html body .aw2-list li + li{border-top:1px solid var(--rule)}
   html body .aw2-list .aw2-thumb{width:100%}
 }
@@ -2830,7 +2830,12 @@ html body .aw2-thumb.has-img img.aw2-pst{position:absolute;z-index:2;inset:auto 
 /* PC：上の賞は BEST FILM の画像の上端に、下の賞は説明の下端にそろえる */
 @media (min-width:861px) and (min-aspect-ratio:4/5){
   html body .aw2-list li:first-child{align-self:start}
-  html body .aw2-list li:last-child{align-self:end;padding-top:clamp(40px,6.5svh,72px)!important}
+  html body .aw2-list li:last-child{align-self:end;padding-top:0!important}
+/* 区切り線は監督賞と俳優賞のちょうど真ん中に */
+html body .aw2-list{position:relative;container-type:size}
+html body .aw2-list li{grid-template-columns:min(clamp(130px,min(15vw,26svh),250px),calc(50cqh - clamp(26px,3.6svh,40px))) minmax(0,1fr)!important}
+html body .aw2-list li + li{border-top:0!important}
+html body .aw2-list::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--rule);pointer-events:none}
 }
 /* BEST FILM の画像の中に、受賞作（ストレンジ）のポスター（右寄せ・フチと影なし） */
 html body .aw2-hero{position:relative}
@@ -2858,7 +2863,7 @@ html body .aw2-lrh{font-size:0;line-height:0;margin:0 0 6px}
    タブレット・縦長の画面（BEST FILM の下に並ぶ時）：2 つの賞を左右に同じ幅で並べる */
 @media (min-width:721px) and (max-width:860px), (min-width:721px) and (max-aspect-ratio:4/5){
   html body .aw2-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto!important;gap:clamp(16px,3vw,32px)!important;border-top:1px solid var(--rule);padding-top:clamp(12px,1.8svh,20px);align-self:start}
-  html body .aw2-list li{grid-template-columns:clamp(84px,11vw,120px) minmax(0,1fr)!important;gap:16px!important;align-items:center!important;align-self:start!important;padding:0!important;border:0!important}
+  html body .aw2-list li{grid-template-columns:clamp(100px,14vw,150px) minmax(0,1fr)!important;gap:16px!important;align-items:center!important;align-self:start!important;padding:0!important;border:0!important}
   html body .aw2-list li .aw2-thumb{aspect-ratio:1!important;width:100%}
   html body .aw2-list li + li{border-top:0!important}
 }
