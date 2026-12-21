@@ -2886,6 +2886,12 @@ html body .site-footer.ft2{margin-top:0!important}
   html body .aw2-list .aw2-thumb{width:100%}
   html body .aw2-list .aw2-tag{display:block!important;margin-bottom:2px!important}
 }
+/* スマホのストレンジの画面：背景の予告編が暗すぎて見えないので明るく（文字の下だけ少し暗く） */
+@media (max-width:720px){
+  html body .sfree-bg video{opacity:.92!important}
+  html body .sfree::after{background:linear-gradient(0deg,rgba(3,25,27,.76) 0%,rgba(3,25,27,.5) 50%,rgba(3,25,27,.28) 100%)!important}
+  html body .sfree-txt{text-shadow:0 1px 10px rgba(3,25,27,.55)}
+}
 /* スマホのストレンジの画面：中身を下に寄せず、上下の真ん中に */
 @media (max-width:720px){html body .sfree{align-items:center}html body .sfree-in{padding-top:calc(var(--hh) + 8px);padding-bottom:16px}}
 /* この画面にいる間は下のバーを隠す（同じ案内なので） */
