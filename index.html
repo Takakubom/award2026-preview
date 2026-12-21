@@ -2702,7 +2702,20 @@ html body .theater .th-watch,html body .th-watch,html body .films .nom-watch,htm
 /* ノミネートのセクションは出さない（下のバーの「あなたの1票」の作品名に使うので、中身は hidden で残す）。そこへ行くボタンも出さない */
 #nominees[hidden]{display:none!important}
 html body .aw2 a[href="#nominees"],html body [data-more]{display:none!important}
-.vote-bar:not(.is-voted){display:none!important}
+#vote-bar{display:none!important}
+/* 下のバー：ストレンジの無料公開（〜12/31）。元の投票バー（#vote-bar）の代わりに出す */
+.sbar .sb-poster{position:relative;flex:none;width:58px;height:72px;display:block}
+.sbar .sb-poster img{position:absolute;left:50%;bottom:6px;width:44px;aspect-ratio:7/10;object-fit:cover;margin-left:-22px;border-radius:3px;outline:2px solid var(--cyan);rotate:-4deg;transition:rotate .3s}
+.sbar:hover .sb-poster img{rotate:0deg}
+.sbar .vb-text{display:flex!important;flex-direction:column;flex:1 1 auto;min-width:0}
+.sbar .vb-cta{display:inline-flex!important}
+@media (max-width:720px){.sbar .sb-poster{width:44px;height:56px}.sbar .sb-poster img{width:34px;margin-left:-17px;bottom:4px}}
+@media (max-width:720px){.sbar .vb-note{display:block!important;font-size:10.5px;margin-top:1px;opacity:.85}}
+/* アワードの画面では（元の投票バーと同じく）隠し、ページのいちばん下まで来たら出す。フッターの下にバーの分の余白をとり、フッターに重ならないようにする */
+:root{--sbh:126px}
+@media (max-width:720px){:root{--sbh:104px}}
+html body .site-footer.ft2{margin-bottom:var(--sbh)}
+html.sb-bottom .vote-bar.sbar{translate:-50% 0!important;visibility:visible!important;transition:translate .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
 </style>
 <style>
 /* クーポンの注意事項と使い方（tools/build-index.mjs が足す） */
@@ -3240,6 +3253,17 @@ gtag('config', 'G-31J8B84FHR');
   <div class="vb-text st-voted"><span id="vb-label" class="vb-live">あなたの1票</span><strong id="vb-film" class="vb-head"></strong><span class="vb-note">投票はあとから変更できます。</span></div>
   <a class="btn vb-cta has-chev st-voted" href="#flow"><span class="vb-l"><span class="nb">1ヶ月無料クーポンを</span><span class="nb">受け取る</span></span></a>
 </div>
+<div class="vote-bar is-shown sbar" id="strange-bar" role="region" aria-label="ストレンジ 12月31日まで無料公開">
+  <a class="sb-poster" href="https://ja.samansa.com/videos/2666" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img alt=""></a>
+  <div class="vb-text"><span class="vb-live">BEST FILM 受賞作品</span><strong class="vb-head">ストレンジ</strong><span class="vb-note">12月31日（木）まで無料公開中</span></div>
+  <a class="btn vb-cta has-chev" href="https://ja.samansa.com/videos/2666" target="_blank" rel="noopener">無料で観る</a>
+</div>
+<script>
+// ストレンジのバー：ポスターは予告編の扇のカードから
+(() => { const im = document.querySelector('#strange-bar .sb-poster img'), c = document.querySelector('.card[data-film="strange"] img'); if (im && c) im.src = c.src; })();
+// ページのいちばん下（フッターの下の余白まで）に来たら、アワードの画面でもバーを出す
+(() => { const r = document.documentElement; const f = () => r.classList.toggle('sb-bottom', scrollY >= r.scrollHeight - innerHeight - 8); addEventListener('scroll', f, {passive:true}); addEventListener('resize', f); f(); })();
+</script>
 
 <script>
 (() => {
