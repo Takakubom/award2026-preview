@@ -2755,7 +2755,7 @@ html.sb-bottom .vote-bar.sbar{translate:-50% 0!important;visibility:visible!impo
 .sfree-lb .lb-svg{display:block;width:clamp(104px,min(9vw,17svh),140px);height:auto}
 @media (max-width:720px){.sfree-lb .lb-svg{width:92px}}
 /* ストレンジの画面に入る時：BEST FILM のトロフィーのアニメーション（ページの中で描く・約 3 秒）。背景は FV と同じ流体（#sfi > .kv2gl） */
-.sfi{position:fixed;inset:0;z-index:2147483600;background:#03191b;overflow:hidden;opacity:1;transition:opacity .45s ease;color:#fff}
+.sfi{position:fixed;inset:0;z-index:2147483600;background:#03191b;overflow:hidden;opacity:1;transition:opacity .65s ease;color:#fff}
 .sfi[hidden]{display:none}
 .sfi.out{opacity:0;pointer-events:none}
 #sfi > .kv2gl{position:absolute;inset:0;width:100%!important;height:100%!important;z-index:0;display:block;pointer-events:none}
@@ -2780,9 +2780,9 @@ html.sb-bottom .vote-bar.sbar{translate:-50% 0!important;visibility:visible!impo
 .sfi .trophy{--w:min(12vw,21.3svh)!important;margin:0!important;pointer-events:none}
 .sfi .tr-shadow{display:none!important}
 .sfi .tr-cube{animation:none!important;transform:rotateY(0deg)!important}
-.sfi .tr-stage{transition:none!important;animation:sfiSpin 1.45s cubic-bezier(.12,.55,.12,1) .1s both!important}
+.sfi .tr-stage{transition:none!important;animation:sfiSpin 2.6s cubic-bezier(.2,.5,.3,1) .1s both!important}
 @keyframes sfiSpin{from{transform:rotateX(-9deg) rotateY(-540deg)}to{transform:rotateX(-9deg) rotateY(0deg)}}
-.sfi .tr-f{animation:tr-glow 1.1s ease-out 1.45s!important}
+.sfi .tr-f{animation:tr-glow 1.1s ease-out 1.1s!important}
 .sfi-skip{position:absolute;z-index:6;right:max(16px,2vw);bottom:max(16px,3svh);padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(3,25,27,.3);color:#fff;font-family:var(--jp);font-size:12px;letter-spacing:.08em;cursor:pointer}
 .sfi-skip:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 @media (max-width:720px){
@@ -2809,6 +2809,8 @@ html.sb-bottom .vote-bar.sbar{translate:-50% 0!important;visibility:visible!impo
 .aw2-main .aw2-win b{font-size:clamp(20px,1.8vw,26px)}
 .aw2-main .aw2-win small{font-size:13px}
 @media (max-width:720px){.aw2-win b{font-size:14px}.aw2-main .aw2-win b{font-size:18px}.aw2-wf{font-size:11.5px}}
+/* 賞が 2 つになったので、行のあいだを広げずに詰める */
+html body .aw2-list{align-content:start;align-self:center;grid-auto-rows:auto}
 /* スマホではアワードの説明文を出さないが、受賞者の行は出す */
 html body .aw2-foot p.aw2-win{display:flex}
 /* この画面にいる間は下のバーを隠す（同じ案内なので） */
@@ -3389,13 +3391,13 @@ gtag('config', 'G-31J8B84FHR');
     if (!playing) return; playing = false; clearTimeout(timer);
     box.classList.add('out'); root.classList.remove('pl-open');
     sec.classList.remove('reveal'); void sec.offsetWidth; sec.classList.add('reveal');
-    setTimeout(() => { box.hidden = true; }, 480);
+    setTimeout(() => { box.hidden = true; }, 680);
   };
   const play = () => {
     if (done) return; done = true; playing = true;
     box.classList.remove('out'); box.hidden = false;
     root.classList.add('pl-open');   // その間はセクション送り・スクロールを止める
-    timer = setTimeout(finish, 2550);
+    timer = setTimeout(finish, 1850);
   };
   box.addEventListener('click', finish);
   addEventListener('keydown', e => { if (playing && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); e.stopImmediatePropagation(); finish(); } }, true);
