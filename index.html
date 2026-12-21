@@ -3435,12 +3435,12 @@ gtag('config', 'G-31J8B84FHR');
     if (!tr || !playing) return;
     tr.classList.remove('is-pop'); void tr.offsetWidth; tr.classList.add('is-pop');
     burst();
-    // 1 回転の勢いのまま正面で止まらず、少し回りすぎてから、だんだん遅くなって落ち着く（余韻。途中で止まらない 1 つの動き）
+    // 押した時と同じ：少し大きくなりながら 1 回転して、正面で止まる
     stage.animate([
-      { transform: 'rotateX(-9deg) rotateY(0deg) scale(1)', easing: 'cubic-bezier(.4,0,.6,1)' },
-      { transform: 'rotateX(-9deg) rotateY(190deg) scale(1.08)', offset: .3, easing: 'cubic-bezier(.25,.6,.3,1)' },
-      { transform: 'rotateX(-9deg) rotateY(388deg) scale(1)' }
-    ], { duration: 2100, fill: 'forwards' });
+      { transform: 'rotateX(-9deg) rotateY(0deg) scale(1)' },
+      { transform: 'rotateX(-9deg) rotateY(200deg) scale(1.08)', offset: .45 },
+      { transform: 'rotateX(-9deg) rotateY(360deg) scale(1)' }
+    ], { duration: 1150, easing: 'cubic-bezier(.3,.1,.2,1)' });
   };
   const finish = () => {
     if (!playing) return; playing = false; clearTimeout(timer);
