@@ -2732,8 +2732,8 @@ html.sb-bottom .vote-bar.sbar{translate:-50% 0!important;visibility:visible!impo
 .sfree-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px 2px rgba(49,219,247,.8)}
 @media (prefers-reduced-motion:no-preference){.sfree-dot{animation:sfreeBlink 1.6s ease-in-out infinite}}
 @keyframes sfreeBlink{50%{opacity:.25}}
-.sfree-play{margin-top:clamp(12px,2svh,18px);display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 30px 0 24px;border:0;border-radius:999px;background:var(--cyan);color:#fff;font-family:var(--jp);font-size:16px;font-weight:700;cursor:pointer;transition:transform .2s,filter .2s}
-.sfree-play:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.sfree-play{margin-top:clamp(12px,2svh,18px);display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 30px 0 24px;border:1px solid rgba(255,255,255,.6);border-radius:999px;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-family:var(--jp);font-size:16px;font-weight:700;cursor:pointer;transition:transform .2s,filter .2s}
+.sfree-play:hover{transform:translateY(-1px);background:rgba(255,255,255,.18);border-color:#fff}
 .sfree-play:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .sfree-play[disabled]{opacity:.5;cursor:default;transform:none}
 .sfree-pi{width:0;height:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent currentColor}
@@ -2821,6 +2821,9 @@ html.sb-bottom .vote-bar.sbar{translate:-50% 0!important;visibility:visible!impo
 html body .aw2-foot p.aw2-win{display:flex}
 /* ヘッダー右上：「受賞作品を観る」（ストレンジの画面へ）。スマホは再生のアイコンの下に小さく文字 */
 html body .site-header .nav-win .nav-ic path{fill:#fff;stroke:none}
+/* 「受賞作品を観る」の前に、点滅する水色の点 */
+html body .site-header .nav-win .live-dot{display:inline-block!important}
+@media (min-width:721px){html body .site-header .nav-win{gap:8px}html body .site-header .nav-win .live-dot{position:static;margin:0}}
 @media (max-width:720px){html body .site-header .nav-win .nav-t{display:block!important;font-size:9px;font-weight:600;line-height:1;letter-spacing:.02em;margin-top:2px}html body .site-header .nav-win .nav-t::after{content:""}}
 /* 受賞者の写真：左下に作品のポスターを小さく重ねる */
 html body .aw2-thumb.has-img{overflow:visible}
@@ -2877,7 +2880,7 @@ gtag('config', 'G-31J8B84FHR');
   <div class="wrap">
     <a class="hd-logo" href="#theater" aria-label="SAMANSA AWARD 2026"><img src="img/fa89602d2ab6ad08.svg" alt="SAMANSA AWARD 2026" width="183" height="26"></a>
     <nav class="nav" aria-label="ページ内">
-      <div class="nav-vote"><a class="nav-go nav-win" href="#strange"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M10.3 8.9v6.2l5-3.1z"/></svg><span class="nav-t">受賞作品を観る</span></a></div>
+      <div class="nav-vote"><a class="nav-go nav-win" href="#strange"><span class="live-dot" aria-hidden="true"></span><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M10.3 8.9v6.2l5-3.1z"/></svg><span class="nav-t">受賞作品を観る</span></a></div>
     </nav>
   </div>
 </header>
