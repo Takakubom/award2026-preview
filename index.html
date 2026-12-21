@@ -2791,6 +2791,8 @@ html body .aw2 a[href="#nominees"],html body [data-more]{display:none!important}
   .sfi-bot{top:81svh}
   .sfi-ja{font-size:3.7vw}
 }
+/* トロフィーのアニメーションが終わるまで、ストレンジの画面の中身は出さない（先に見えないように） */
+html.sfi-wait .sfree .sfree-in,html.sfi-wait .sfree .sfree-bg{visibility:hidden}
 .sfree.reveal .sfree-in > *{animation:sfreeIn .9s cubic-bezier(.2,.7,.2,1) both}
 .sfree.reveal .sfree-poster{animation-delay:.15s}
 @keyframes sfreeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -3431,6 +3433,7 @@ gtag('config', 'G-31J8B84FHR');
   const sec = document.getElementById('strange'), box = document.getElementById('sfi'); if (!sec || !box) return;
   const root = document.documentElement;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.classList.add('sfi-wait');
   let done = false, playing = false, timer = 0;
   // トロフィーを押した時（以前の THE EVENT）と同じ動き：少し大きくなりながら 1 回転して光り、光の粒が舞う
   const tr = box.querySelector('.trophy'), stage = tr && tr.querySelector('.tr-stage');
@@ -3464,7 +3467,7 @@ gtag('config', 'G-31J8B84FHR');
   };
   const finish = () => {
     if (!playing) return; playing = false; clearTimeout(timer);
-    box.classList.add('out'); root.classList.remove('pl-open');
+    box.classList.add('out'); root.classList.remove('pl-open', 'sfi-wait');
     sec.classList.remove('reveal'); void sec.offsetWidth; sec.classList.add('reveal');
     setTimeout(() => { box.hidden = true; }, 680);
   };
