@@ -2832,8 +2832,12 @@ html body .aw2-thumb.has-img img.aw2-pst{position:absolute;z-index:2;inset:auto 
 /* PC：上の賞は BEST FILM の画像の上端に、下の賞は説明の下端にそろえる */
 @media (min-width:721px){
   html body .aw2-list li:first-child{align-self:start}
-  html body .aw2-list li:last-child{align-self:end;padding-top:clamp(18px,2.6svh,30px)!important}
+  html body .aw2-list li:last-child{align-self:end;padding-top:clamp(40px,6.5svh,72px)!important}
 }
+/* BEST FILM の画像の中に、受賞作（ストレンジ）のポスター（右寄せ・フチと影なし） */
+html body .aw2-hero{position:relative}
+.aw2-hpst{position:absolute;z-index:3;right:7%;top:50%;height:84%;width:auto;aspect-ratio:7/10;object-fit:cover;transform:translateY(-50%);pointer-events:none}
+@media (max-width:720px){.aw2-hpst{right:6%;height:82%}}
 /* この画面にいる間は下のバーを隠す（同じ案内なので） */
 html.on-strange .vote-bar.sbar{translate:-50% 140%!important;visibility:hidden!important;transition:translate .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
 </style>
@@ -3201,7 +3205,7 @@ gtag('config', 'G-31J8B84FHR');
       </div>
       <div class="aw2-grid">
         <article class="aw2-main">
-          <div class="aw2-hero"><span class="aw2-tag is-open">投票受付中</span><p class="aw2-big" aria-hidden="true"><span>Best<br> Film</span><span>Best<br> Film</span><span>Best<br> Film</span></p></div>
+          <div class="aw2-hero"><span class="aw2-tag is-open">投票受付中</span><p class="aw2-big" aria-hidden="true"><span>Best<br> Film</span><span>Best<br> Film</span><span>Best<br> Film</span></p><img class="aw2-hpst" data-poster-of="strange" alt="" aria-hidden="true"></div>
           <div class="aw2-foot">
             <div>
               <h3><span class="aw2-bf">BEST FILM</span><span class="aw2-bfja" lang="ja">最優秀作品賞</span></h3>
@@ -3485,7 +3489,7 @@ gtag('config', 'G-31J8B84FHR');
     const due = sec.querySelector('.sfree-due'); if (due) due.hidden = true;
   });
   // 下のバーの「無料で観る」・ポスター：この画面へ
-  document.querySelectorAll('.aw2-ph[data-poster-of], .aw2-pst[data-poster-of]').forEach(im => { const c = document.querySelector('.card[data-film="' + im.dataset.posterOf + '"] img'); if (c) im.src = c.src; });
+  document.querySelectorAll('.aw2-ph[data-poster-of], .aw2-pst[data-poster-of], .aw2-hpst[data-poster-of]').forEach(im => { const c = document.querySelector('.card[data-film="' + im.dataset.posterOf + '"] img'); if (c) im.src = c.src; });
   document.querySelectorAll('#strange-bar a, a.aw2-watch, a.nav-win').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     scrollTo({top: Math.round(sec.getBoundingClientRect().top + scrollY), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
