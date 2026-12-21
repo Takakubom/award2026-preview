@@ -2696,7 +2696,7 @@ html.evn-open-now,html.evn-open-now body{overflow:hidden!important;overscroll-be
 :root{--tb:0px!important;--hh:60px!important}
 @media (max-height:500px) and (orientation:landscape){:root{--hh:52px!important}}
 /* 投票の受付は終わったので「投票する」を出さない（2026-12-21）：ヘッダー右上・スマホのカゴ・最初の画面・ノミネート・再生画面・下のバー（未投票の時）・アワードの「投票受付中」 */
-html body .site-header .nav-vote,html body .theater .th-vote,html body .vote-btn,html body .pl-vote,html body .vote-bar .st-open,html body .aw2-tag.is-open{display:none!important}
+html body .theater .th-vote,html body .vote-btn,html body .pl-vote,html body .vote-bar .st-open,html body .aw2-tag.is-open{display:none!important}
 /* 本編の公開も終わったので「公開終了」のボタンも出さない（最初の画面・ノミネート） */
 html body .theater .th-watch,html body .th-watch,html body .films .nom-watch,html body .nom-watch{display:none!important}
 /* ノミネートのセクションは出さない（下のバーの「あなたの1票」の作品名に使うので、中身は hidden で残す）。そこへ行くボタンも出さない */
@@ -2819,6 +2819,9 @@ html.sb-bottom .vote-bar.sbar{translate:-50% 0!important;visibility:visible!impo
 @media (max-width:720px){html body .aw2-list{align-content:start;grid-auto-rows:auto}}
 /* スマホではアワードの説明文を出さないが、受賞者の行は出す */
 html body .aw2-foot p.aw2-win{display:flex}
+/* ヘッダー右上：「受賞作品を観る」（ストレンジの画面へ）。スマホはアイコンの下に小さく「受賞作品」 */
+html body .site-header .nav-win .nav-ic path{fill:#fff;stroke:none}
+@media (max-width:720px){html body .site-header .nav-win .nav-t{display:block!important;font-size:9px;font-weight:600;line-height:1;letter-spacing:.02em;margin-top:2px}html body .site-header .nav-win .nav-t::after{content:""}}
 /* この画面にいる間は下のバーを隠す（同じ案内なので） */
 html.on-strange .vote-bar.sbar{translate:-50% 140%!important;visibility:hidden!important;transition:translate .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
 </style>
@@ -2865,7 +2868,7 @@ gtag('config', 'G-31J8B84FHR');
   <div class="wrap">
     <a class="hd-logo" href="#theater" aria-label="SAMANSA AWARD 2026"><img src="img/fa89602d2ab6ad08.svg" alt="SAMANSA AWARD 2026" width="183" height="26"></a>
     <nav class="nav" aria-label="ページ内">
-      <div class="nav-vote"><a class="nav-go" href="#nominees"><span class="live-dot" aria-hidden="true"></span><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 11 12.3 5l4.6 2.3-1.8 3.7"/><path d="M5.8 11h12.4c.4 0 .8.4.8.8v1c0 .4-.4.8-.8.8H5.8c-.4 0-.8-.4-.8-.8v-1c0-.4.4-.8.8-.8z"/><path d="M6.2 13.6h11.6v6c0 .6-.4 1-1 1H7.2c-.6 0-1-.4-1-1z"/></svg><span class="nav-t">投票する</span></a></div>
+      <div class="nav-vote"><a class="nav-go nav-win" href="#strange"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M10.3 8.9v6.2l5-3.1z"/></svg><span class="nav-t">受賞作品を観る</span></a></div>
     </nav>
   </div>
 </header>
@@ -3440,7 +3443,7 @@ gtag('config', 'G-31J8B84FHR');
   });
   // 下のバーの「無料で観る」・ポスター：この画面へ
   document.querySelectorAll('.aw2-ph[data-poster-of]').forEach(im => { const c = document.querySelector('.card[data-film="' + im.dataset.posterOf + '"] img'); if (c) im.src = c.src; });
-  document.querySelectorAll('#strange-bar a, a.aw2-watch').forEach(a => a.addEventListener('click', e => {
+  document.querySelectorAll('#strange-bar a, a.aw2-watch, a.nav-win').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     scrollTo({top: Math.round(sec.getBoundingClientRect().top + scrollY), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   }));
