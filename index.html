@@ -2750,17 +2750,51 @@ html.sb-bottom .vote-bar.sbar{translate:-50% 0!important;visibility:visible!impo
   .sfree-play{width:100%;justify-content:center}
 }
 .laurel-badge.lb-new.sfree-lb{margin:0 0 clamp(14px,2.4svh,22px)}
-.sfree-logo{display:block;width:clamp(220px,min(22vw,34svh),320px);height:auto;margin:clamp(2px,.6svh,6px) 0 0 -6px}
-@media (max-width:720px){.sfree-logo{width:190px;margin-left:-4px}}
+.sfree-logo{display:block;width:clamp(190px,min(18.5vw,29svh),270px);height:auto;margin:clamp(2px,.6svh,6px) 0 0 -6px}
+@media (max-width:720px){.sfree-logo{width:164px;margin-left:-4px}}
 .sfree-lb .lb-svg{display:block;width:clamp(104px,min(9vw,17svh),140px);height:auto}
 @media (max-width:720px){.sfree-lb .lb-svg{width:92px}}
-/* ストレンジの画面に入る時：BEST FILM のトロフィーのアニメーション（動画）を一度だけ流してから見せる */
-.sfi{position:fixed;inset:0;z-index:2147483600;background:#03191b;opacity:1;transition:opacity .7s ease}
+/* ストレンジの画面に入る時：BEST FILM のトロフィーのアニメーション（ページの中で描く・約 2.3 秒）。背景は FV と同じ流体（#sfi > .kv2gl） */
+.sfi{position:fixed;inset:0;z-index:2147483600;background:#03191b;overflow:hidden;opacity:1;transition:opacity .45s ease;color:#fff}
 .sfi[hidden]{display:none}
 .sfi.out{opacity:0;pointer-events:none}
-.sfi video{width:100%;height:100%;object-fit:cover;display:block}
-.sfi-skip{position:absolute;right:max(16px,2vw);bottom:max(16px,3svh);padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(3,25,27,.3);color:#fff;font-family:var(--jp);font-size:12px;letter-spacing:.08em;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#sfi > .kv2gl{position:absolute;inset:0;width:100%!important;height:100%!important;z-index:0;display:block;pointer-events:none}
+.sfi-l{position:absolute;inset:0;pointer-events:none}
+.sfi-l.g1{z-index:1;mix-blend-mode:overlay}
+.sfi-l.g2{z-index:2;mix-blend-mode:soft-light}
+.sfi-l.g3{z-index:3;opacity:.12}
+.sfi-l.wt{z-index:4;opacity:.7}
+.sfi-cat{position:absolute;left:0;right:0;top:52%;transform:translateY(-50%);margin:0;text-align:center;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:min(12.1vw,21.5svh);letter-spacing:-.045em;line-height:.8;text-transform:uppercase;white-space:nowrap;
+  clip-path:inset(0 50% 0 50%);filter:blur(14px);opacity:0;animation:sfiOpen .5s cubic-bezier(.6,0,.2,1) .62s forwards}
+.sfi-cat span{display:inline}
+@keyframes sfiOpen{35%{opacity:1}to{clip-path:inset(0 0 0 0);filter:blur(0);opacity:1}}
+.sfi-logo{position:absolute;left:0;right:0;top:5.7svh;display:flex;justify-content:center;line-height:0;opacity:0;animation:sfiIn .4s ease .95s forwards}
+.sfi-logo i{display:block;width:min(22.4vw,39.8svh);aspect-ratio:478/68;background:#fff;-webkit-mask:url(img/fa89602d2ab6ad08.svg) center/contain no-repeat;mask:url(img/fa89602d2ab6ad08.svg) center/contain no-repeat}
+.sfi-bot{position:absolute;left:0;right:0;top:89.6svh;text-align:center}
+.sfi-ja{margin:0;font-family:var(--jp);font-weight:500;font-size:min(1.6vw,2.83svh);letter-spacing:.16em;padding-left:.16em;opacity:0;transform:translateY(8px);animation:sfiUp .4s ease .9s forwards}
+.sfi-l.g1 .sfi-logo,.sfi-l.g1 .sfi-bot,.sfi-l.g2 .sfi-logo,.sfi-l.g2 .sfi-bot,.sfi-l.g3 .sfi-logo,.sfi-l.g3 .sfi-bot,.sfi-l.wt .sfi-cat{display:none}
+@keyframes sfiIn{to{opacity:1}}
+@keyframes sfiUp{to{opacity:1;transform:none}}
+.sfi-trw{position:absolute;z-index:5;left:50%;top:52%;transform:translate(-50%,-50%);opacity:0;animation:sfiTrIn .5s cubic-bezier(.2,.7,.2,1) .05s forwards}
+@keyframes sfiTrIn{from{opacity:0;margin-top:50px}to{opacity:1;margin-top:0}}
+.sfi .trophy{--w:min(12vw,21.3svh)!important;margin:0!important;pointer-events:none}
+.sfi .tr-shadow{display:none!important}
+.sfi .tr-cube{animation:none!important;transform:rotateY(-28deg)!important}
+.sfi .tr-stage{transition:none!important;animation:sfiSpin 1.05s cubic-bezier(.12,.55,.12,1) .05s both!important}
+@keyframes sfiSpin{from{transform:rotateX(-9deg) rotateY(-540deg)}to{transform:rotateX(-9deg) rotateY(0deg)}}
+.sfi .tr-f{animation:tr-glow .9s ease-out 1s!important}
+.sfi-skip{position:absolute;z-index:6;right:max(16px,2vw);bottom:max(16px,3svh);padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(3,25,27,.3);color:#fff;font-family:var(--jp);font-size:12px;letter-spacing:.08em;cursor:pointer}
 .sfi-skip:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media (max-width:720px){
+  .sfi-cat{top:47%;font-size:23vw;line-height:.86}
+  .sfi-cat span{display:block}
+  .sfi-trw{top:47%}
+  .sfi .trophy{--w:28vw!important}
+  .sfi-logo{top:9svh}
+  .sfi-logo i{width:47vw}
+  .sfi-bot{top:81svh}
+  .sfi-ja{font-size:3.7vw}
+}
 .sfree.reveal .sfree-in > *{animation:sfreeIn .9s cubic-bezier(.2,.7,.2,1) both}
 .sfree.reveal .sfree-poster{animation-delay:.15s}
 @keyframes sfreeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -3319,6 +3353,7 @@ gtag('config', 'G-31J8B84FHR');
   <div class="vb-text st-voted"><span id="vb-label" class="vb-live">あなたの1票</span><strong id="vb-film" class="vb-head"></strong><span class="vb-note">投票はあとから変更できます。</span></div>
   <a class="btn vb-cta has-chev st-voted" href="#flow"><span class="vb-l"><span class="nb">1ヶ月無料クーポンを</span><span class="nb">受け取る</span></span></a>
 </div>
+<div class="sfi" id="sfi" hidden aria-hidden="true"><div class="sfi-l g1"><div class="sfi-logo"><i></i></div><p class="sfi-cat"><span>BEST</span> <span>FILM</span></p><div class="sfi-bot"><p class="sfi-ja">最優秀作品賞</p></div></div><div class="sfi-l g2"><div class="sfi-logo"><i></i></div><p class="sfi-cat"><span>BEST</span> <span>FILM</span></p><div class="sfi-bot"><p class="sfi-ja">最優秀作品賞</p></div></div><div class="sfi-l g3"><div class="sfi-logo"><i></i></div><p class="sfi-cat"><span>BEST</span> <span>FILM</span></p><div class="sfi-bot"><p class="sfi-ja">最優秀作品賞</p></div></div><div class="sfi-l wt"><div class="sfi-logo"><i></i></div><p class="sfi-cat"><span>BEST</span> <span>FILM</span></p><div class="sfi-bot"><p class="sfi-ja">最優秀作品賞</p></div></div><div class="sfi-trw"><div class="trophy"><div class="tr-stage"><div class="tr-cube"><div class="tr-f tr-front"><img class="tr-laurel" src="img/df42876672c675d4.svg" alt=""></div><div class="tr-f tr-back"></div><div class="tr-f tr-left"></div><div class="tr-f tr-right"></div><div class="tr-f tr-top"></div></div></div><div class="tr-shadow"></div></div></div><button class="sfi-skip" type="button" tabindex="-1">スキップ</button></div>
 <div class="vote-bar is-shown sbar" id="strange-bar" role="region" aria-label="ストレンジ 12月31日まで無料公開">
   <a class="sb-poster" href="#strange" aria-hidden="true" tabindex="-1"><img alt=""></a>
   <div class="vb-text"><span class="vb-live">BEST FILM 受賞作品</span><strong class="vb-head">ストレンジ</strong><span class="vb-note">12月31日（木）23:59まで無料公開中</span></div>
@@ -3331,41 +3366,27 @@ gtag('config', 'G-31J8B84FHR');
 (() => { const r = document.documentElement; const f = () => r.classList.toggle('sb-bottom', scrollY >= r.scrollHeight - innerHeight - 8); addEventListener('scroll', f, {passive:true}); addEventListener('resize', f); f(); })();
 </script>
 <script>
-// ストレンジの画面に初めて来た時：トロフィーのアニメーション（intro-bestfilm*.mp4）を流してから、ストレンジの画面を見せる。
-// ページを開くたびに 1 回。スキップできる。動きを減らす設定・動画が読めない時は流さない
+// ストレンジの画面に初めて来た時：BEST FILM のトロフィーのアニメーション（#sfi・約 2.3 秒）を見せてから、ストレンジの画面を出す。
+// ページを開くたびに 1 回。スキップできる。動きを減らす設定では流さない
 (() => {
-  const sec = document.getElementById('strange'); if (!sec) return;
+  const sec = document.getElementById('strange'), box = document.getElementById('sfi'); if (!sec || !box) return;
   const root = document.documentElement;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const SRC = matchMedia('(max-width:720px)').matches ? 'intro-bestfilm-sp.mp4' : 'intro-bestfilm.mp4';
-  const box = document.createElement('div'); box.className = 'sfi'; box.hidden = true; box.setAttribute('aria-hidden', 'true');
-  box.innerHTML = '<video muted playsinline preload="none"></video><button class="sfi-skip" type="button">スキップ</button>';
-  document.body.appendChild(box);
-  const v = box.querySelector('video'), skip = box.querySelector('.sfi-skip');
-  // 先に読んでおく（ページを開いて少ししてから）
-  setTimeout(() => { v.preload = 'auto'; v.src = SRC; }, 2500);
-  let done = false, playing = false;
+  let done = false, playing = false, timer = 0;
   const finish = () => {
-    if (!playing) return; playing = false;
+    if (!playing) return; playing = false; clearTimeout(timer);
     box.classList.add('out'); root.classList.remove('pl-open');
     sec.classList.remove('reveal'); void sec.offsetWidth; sec.classList.add('reveal');
-    setTimeout(() => { box.hidden = true; v.pause(); }, 750);
+    setTimeout(() => { box.hidden = true; }, 480);
   };
   const play = () => {
-    if (done) return; done = true;
-    if (!v.getAttribute('src')) v.src = SRC;
-    playing = true; box.hidden = false; box.classList.remove('out');
+    if (done) return; done = true; playing = true;
+    box.classList.remove('out'); box.hidden = false;
     root.classList.add('pl-open');   // その間はセクション送り・スクロールを止める
-    v.currentTime = 0;
-    const p = v.play(); if (p && p.catch) p.catch(() => { box.hidden = true; root.classList.remove('pl-open'); playing = false; });
-    setTimeout(finish, 9000);   // 念のため
+    timer = setTimeout(finish, 1850);
   };
-  v.addEventListener('ended', finish);
-  v.addEventListener('error', () => { if (playing){ box.hidden = true; root.classList.remove('pl-open'); playing = false; } });
-  skip.addEventListener('click', finish);
-  box.addEventListener('click', e => { if (e.target !== skip) finish(); });
+  box.addEventListener('click', finish);
   addEventListener('keydown', e => { if (playing && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); e.stopImmediatePropagation(); finish(); } }, true);
-  // ストレンジの画面が画面の大半を占めたら流す（スクロール・下のバー・メニューのどれで来ても）
   new IntersectionObserver(es => { if (es[0].intersectionRatio > .6) play(); }, {threshold:[0,.6,1]}).observe(sec);
   window.__sfiPlay = play;
 })();
@@ -4537,9 +4558,9 @@ gtag('config', 'G-31J8B84FHR');
 })();
 </script>
 <script>
-// THE EVENT の背景：FV（1部）とまったく同じ、KV が液体のようにうねる背景（WebGL。kv2 と同じ仕組み）
+// ストレンジの前のアニメーション（#sfi）の背景：FV（1部）とまったく同じ、KV が液体のようにうねる背景（WebGL。kv2 と同じ仕組み）
 (() => {
-  const sec = document.querySelector('#event'); if (!sec) return;
+  const sec = document.querySelector('#sfi'); if (!sec) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cv = document.createElement('canvas'); cv.className = 'kv2gl'; cv.setAttribute('aria-hidden', 'true');
   sec.prepend(cv);
