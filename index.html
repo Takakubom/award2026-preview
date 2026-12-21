@@ -2780,8 +2780,8 @@ html.sb-bottom .vote-bar.sbar{translate:-50% 0!important;visibility:visible!impo
 .sfi .trophy{--w:min(12vw,21.3svh)!important;margin:0!important;pointer-events:none}
 .sfi .tr-shadow{display:none!important}
 .sfi .tr-cube{animation:none!important;transform:rotateY(0deg)!important}
-.sfi .tr-stage{transition:none!important;animation:sfiSpin 2.4s cubic-bezier(.25,.45,.35,1) .1s both!important}
-@keyframes sfiSpin{from{transform:rotateX(-9deg) rotateY(-1080deg)}to{transform:rotateX(-9deg) rotateY(0deg)}}
+.sfi .tr-stage{transition:none!important;animation:sfiSpin 2.6s cubic-bezier(.2,.5,.3,1) .1s both!important}
+@keyframes sfiSpin{from{transform:rotateX(-9deg) rotateY(-540deg)}to{transform:rotateX(-9deg) rotateY(0deg)}}
 .sfi .tr-f{animation:tr-glow 1.1s ease-out 1.1s!important}
 .sfi-skip{position:absolute;z-index:6;right:max(16px,2vw);bottom:max(16px,3svh);padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(3,25,27,.3);color:#fff;font-family:var(--jp);font-size:12px;letter-spacing:.08em;cursor:pointer}
 .sfi-skip:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
@@ -2819,7 +2819,7 @@ html.sb-bottom .vote-bar.sbar{translate:-50% 0!important;visibility:visible!impo
 @media (max-width:720px){html body .aw2-list{align-content:start;grid-auto-rows:auto}}
 /* スマホではアワードの説明文を出さないが、受賞者の行は出す */
 html body .aw2-foot p.aw2-win{display:flex}
-/* ヘッダー右上：「受賞作品を観る」（ストレンジの画面へ）。スマホはアイコンの下に小さく「受賞作品」 */
+/* ヘッダー右上：「受賞作品を観る」（ストレンジの画面へ）。スマホは再生のアイコンの下に小さく文字 */
 html body .site-header .nav-win .nav-ic path{fill:#fff;stroke:none}
 @media (max-width:720px){html body .site-header .nav-win .nav-t{display:block!important;font-size:9px;font-weight:600;line-height:1;letter-spacing:.02em;margin-top:2px}html body .site-header .nav-win .nav-t::after{content:""}}
 /* この画面にいる間は下のバーを隠す（同じ案内なので） */
