@@ -10,7 +10,7 @@
   window.fetch = (u, opt) => {
     const p = typeof u === 'string' ? u : (u && u.url) || '';
     if (/^\/?api\//.test(p) || p.includes('/api/')) {
-      if (p.includes('/api/me')) return json({ voting: 'closed', viewing: 'closed' });
+      if (p.includes('/api/me')) return json({ voting: 'closed', viewing: 'closed', free: ["strange"] });
       return json({ error: 'closed' }, 403);
     }
     return real(u, opt);
@@ -2716,6 +2716,41 @@ html body .aw2 a[href="#nominees"],html body [data-more]{display:none!important}
 @media (max-width:720px){:root{--sbh:104px}}
 html body .site-footer.ft2{margin-bottom:var(--sbh)}
 html.sb-bottom .vote-bar.sbar{translate:-50% 0!important;visibility:visible!important;transition:translate .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
+/* ストレンジの無料公開（〜12/31 23:59）の画面 */
+.sfree{position:relative;height:100svh;overflow:hidden;display:flex;align-items:center;color:#fff;background:#03191b;padding:0}
+.sfree-bg{position:absolute;inset:0;z-index:0}
+.sfree-bg video{width:100%;height:100%;object-fit:cover;opacity:.5;filter:saturate(.9)}
+.sfree::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(3,25,27,.92) 0%,rgba(3,25,27,.7) 45%,rgba(3,25,27,.25) 100%),linear-gradient(0deg,rgba(3,25,27,.7) 0%,rgba(3,25,27,0) 40%)}
+.sfree-in{position:relative;z-index:1;width:min(1180px,calc(100% - 64px));margin:0 auto;padding-top:var(--hh);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,96px);align-items:center}
+.sfree-tag{margin:0;display:flex;align-items:center;gap:12px;font-family:var(--jp);font-size:13px;font-weight:700;letter-spacing:.06em;color:#fff}
+.sfree-tag span{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:12px;letter-spacing:.04em;padding:5px 10px 4px;border-radius:999px;background:var(--cyan);color:#03191b}
+.sfree-t{margin:clamp(14px,2svh,22px) 0 0;font-family:var(--jp);font-weight:700;font-size:clamp(44px,min(6vw,11svh),88px);line-height:1.05;letter-spacing:.02em}
+.sfree-d{margin:12px 0 0;font-size:14px;color:rgba(255,255,255,.78)}
+.sfree-d span{margin-left:12px;padding-left:12px;border-left:1px solid rgba(255,255,255,.4)}
+.sfree-syn{margin:clamp(14px,2.4svh,24px) 0 0;max-width:34em;font-size:clamp(13px,1.05vw,15px);line-height:2;color:rgba(255,255,255,.86)}
+.sfree-due{margin:clamp(16px,2.8svh,28px) 0 0;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:#fff}
+.sfree-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px 2px rgba(49,219,247,.8)}
+@media (prefers-reduced-motion:no-preference){.sfree-dot{animation:sfreeBlink 1.6s ease-in-out infinite}}
+@keyframes sfreeBlink{50%{opacity:.25}}
+.sfree-play{margin-top:clamp(12px,2svh,18px);display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 30px 0 24px;border:0;border-radius:999px;background:#fff;color:#03191b;font-family:var(--jp);font-size:16px;font-weight:700;cursor:pointer;transition:transform .2s,filter .2s}
+.sfree-play:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.sfree-play:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.sfree-play[disabled]{opacity:.5;cursor:default;transform:none}
+.sfree-pi{width:0;height:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent currentColor}
+.sfree-play[disabled] .sfree-pi{display:none}
+.sfree-poster img{display:block;width:clamp(200px,min(24vw,46svh),340px);aspect-ratio:7/10;object-fit:cover;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.5);rotate:3deg}
+@media (max-width:720px){
+  .sfree{align-items:flex-end}
+  .sfree::after{background:linear-gradient(0deg,rgba(3,25,27,.96) 0%,rgba(3,25,27,.82) 55%,rgba(3,25,27,.35) 100%)}
+  .sfree-in{width:calc(100% - 40px);grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:max(28px,4svh)}
+  .sfree-poster{display:none}
+  .sfree-tag{font-size:12px}
+  .sfree-syn{font-size:13px;line-height:1.85;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .sfree-due{font-size:13px}
+  .sfree-play{width:100%;justify-content:center}
+}
+/* この画面にいる間は下のバーを隠す（同じ案内なので） */
+html.on-strange .vote-bar.sbar{translate:-50% 140%!important;visibility:hidden!important;transition:translate .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
 </style>
 <style>
 /* クーポンの注意事項と使い方（tools/build-index.mjs が足す） */
@@ -2950,6 +2985,7 @@ gtag('config', 'G-31J8B84FHR');
 <nav class="pager" aria-label="ページ">
   <button type="button" aria-label="SAMANSA AWARD 2026"></button>
   <button type="button" aria-label="ノミネート作品の予告編"></button>
+  <button type="button" aria-label="ストレンジ 無料公開"></button>
   <button type="button" aria-label="アワード"></button>
 </nav>
 <main>
@@ -2988,6 +3024,20 @@ gtag('config', 'G-31J8B84FHR');
       <button class="card" type="button" role="tab" aria-selected="true" tabindex="0" aria-label="もう一度ここで（Jack Howard）の予告編" data-film="mou-ichido" data-src="trailer.mp4" data-poster="img/d1ca3ce1de1d9ec3.jpg" data-title="もう一度ここで" data-en="The Second Time Around" data-dir="Jack Howard" data-dur="12分16秒" data-syn="激しい雨の中、閉店作業を終えようとするウェイトレスの前に、突然ひとりの年配の女性が現れる。雨宿りだと微笑む彼女は、ふいに内緒話を持ちかける。降り続く雨のように、彼女の語りは静かに広がっていく――。"><img src="img/63b7c8e6274efeca.jpg" alt="" width="420" height="600"><span class="tag">あなたの1票</span><i class="card-prog" aria-hidden="true"></i></button>
       <button class="card" type="button" role="tab" aria-selected="false" tabindex="-1" aria-label="リッチーとの1日（Shawn Christensen）の予告編" data-film="richie" data-src="trailer-curfew.mp4" data-poster="img/4affedb958f44b41.jpg" data-title="リッチーとの1日" data-en="Curfew" data-dir="Shawn Christensen" data-dur="19分41秒" data-syn="人生を投げ出そうとしていた男リッチーのもとに、突然疎遠の妹から連絡が入る ——「今夜だけ、娘を預かってほしい」。やむなく引き受け、現れたのは正直者でまっすぐな姪ソフィー。噛み合わない2人が戸惑いながら過ごす一夜は夜空の色をそっと揺らしていく...。第85回アカデミー賞短編実写映画賞受賞作。"><img src="img/804f8e54defa2560.jpg" alt="" width="420" height="600"><span class="tag">あなたの1票</span><i class="card-prog" aria-hidden="true"></i></button>
       <button class="card" type="button" role="tab" aria-selected="false" tabindex="-1" aria-label="ストレンジ（Ken Ochiai）の予告編" data-film="strange" data-src="trailer-strange.mp4" data-poster="img/52aba8ee29c7dd48.jpg" data-title="ストレンジ" data-en="ストレンジ" data-dir="Ken Ochiai" data-dur="15分03秒" data-syn="塾に通い、勉強漬けの日々を送る内気な高校生オデコちゃん。ある夜、公園で出会ったのは、涙を流すドラァグクイーンのクマさんだった。戸惑いながらも言葉を交わすうち、少しずつ距離を縮めていく二人。悩みを抱えた彼らが向かう先は――。"><img src="img/00f45abb0a1d8e57.jpg" alt="" width="420" height="600"><span class="tag">あなたの1票</span><i class="card-prog" aria-hidden="true"></i></button>
+    </div>
+  </section>
+  <section class="sec sfree" id="strange" data-film="strange" aria-labelledby="sfree-title" lang="ja">
+    <div class="sfree-bg" aria-hidden="true"><video muted loop playsinline preload="none"></video></div>
+    <div class="sfree-in">
+      <div class="sfree-txt">
+        <p class="sfree-tag"><span>BEST FILM</span>最優秀作品賞 受賞</p>
+        <h2 class="sfree-t" id="sfree-title">ストレンジ</h2>
+        <p class="sfree-d">Ken Ochiai<span>15分03秒</span></p>
+        <p class="sfree-syn">塾に通い、勉強漬けの日々を送る内気な高校生オデコちゃん。ある夜、公園で出会ったのは、涙を流すドラァグクイーンのクマさんだった。戸惑いながらも言葉を交わすうち、少しずつ距離を縮めていく二人。悩みを抱えた彼らが向かう先は――。</p>
+        <p class="sfree-due"><span class="sfree-dot" aria-hidden="true"></span>12月31日（木）23:59まで 本編を無料公開中</p>
+        <button class="btn sfree-play" type="button"><span class="sfree-pi" aria-hidden="true"></span>本編を無料で観る</button>
+      </div>
+      <div class="sfree-poster" aria-hidden="true"><img alt=""></div>
     </div>
   </section>
 
@@ -3254,15 +3304,44 @@ gtag('config', 'G-31J8B84FHR');
   <a class="btn vb-cta has-chev st-voted" href="#flow"><span class="vb-l"><span class="nb">1ヶ月無料クーポンを</span><span class="nb">受け取る</span></span></a>
 </div>
 <div class="vote-bar is-shown sbar" id="strange-bar" role="region" aria-label="ストレンジ 12月31日まで無料公開">
-  <a class="sb-poster" href="https://ja.samansa.com/videos/2666" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img alt=""></a>
-  <div class="vb-text"><span class="vb-live">BEST FILM 受賞作品</span><strong class="vb-head">ストレンジ</strong><span class="vb-note">12月31日（木）まで無料公開中</span></div>
-  <a class="btn vb-cta has-chev" href="https://ja.samansa.com/videos/2666" target="_blank" rel="noopener">無料で観る</a>
+  <a class="sb-poster" href="#strange" aria-hidden="true" tabindex="-1"><img alt=""></a>
+  <div class="vb-text"><span class="vb-live">BEST FILM 受賞作品</span><strong class="vb-head">ストレンジ</strong><span class="vb-note">12月31日（木）23:59まで無料公開中</span></div>
+  <a class="btn vb-cta has-chev" href="#strange">無料で観る</a>
 </div>
 <script>
 // ストレンジのバー：ポスターは予告編の扇のカードから
 (() => { const im = document.querySelector('#strange-bar .sb-poster img'), c = document.querySelector('.card[data-film="strange"] img'); if (im && c) im.src = c.src; })();
 // ページのいちばん下（フッターの下の余白まで）に来たら、アワードの画面でもバーを出す
 (() => { const r = document.documentElement; const f = () => r.classList.toggle('sb-bottom', scrollY >= r.scrollHeight - innerHeight - 8); addEventListener('scroll', f, {passive:true}); addEventListener('resize', f); f(); })();
+</script>
+<script>
+// ストレンジの無料公開の画面：背景に予告編（画面に入った時だけ流す）、右にポスター、「本編を無料で観る」でページ内のプレーヤー
+(() => {
+  const sec = document.getElementById('strange'); if (!sec) return;
+  const card = document.querySelector('.card[data-film="strange"]');
+  const pim = sec.querySelector('.sfree-poster img'); if (card && pim) pim.src = card.querySelector('img').src;
+  const v = sec.querySelector('.sfree-bg video');
+  if (card) v.poster = card.dataset.poster || '';
+  const src = matchMedia('(max-width:720px)').matches ? 'trailer-strange-sp.mp4' : 'trailer-strange.mp4';
+  new IntersectionObserver(es => {
+    const on = es[0].isIntersecting;
+    document.documentElement.classList.toggle('on-strange', es[0].intersectionRatio > .35);
+    if (on){ if (!v.getAttribute('src')) v.src = src; const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+  }, {threshold:[0,.35,.7]}).observe(sec);
+  const btn = sec.querySelector('.sfree-play');
+  btn.addEventListener('click', () => { if (!btn.disabled && window.__playerOpen) window.__playerOpen('strange'); });
+  // サーバーの答え（/api/me の free）で、公開が終わっていたら押せなくする
+  document.addEventListener('sfa:free', e => {
+    const d = e.detail || {}; if (!d.closed || (d.free || []).includes('strange')) return;
+    btn.disabled = true; btn.lastChild.textContent = '公開終了';
+    const due = sec.querySelector('.sfree-due'); if (due) due.hidden = true;
+  });
+  // 下のバーの「無料で観る」・ポスター：この画面へ
+  document.querySelectorAll('#strange-bar a').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    scrollTo({top: Math.round(sec.getBoundingClientRect().top + scrollY), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }));
+})();
 </script>
 
 <script>
@@ -3959,6 +4038,7 @@ gtag('config', 'G-31J8B84FHR');
   const ITEMS = [
     ['.finale', 'TOP', 'トップ'],
     ['.theater', 'TRAILERS', '予告編'],
+    ['#strange', 'STRANGE', 'ストレンジ 無料公開'],
     ['.intro', 'HOW TO VOTE', '投票の流れ'],
     ['.aw2', 'THE AWARDS', 'アワード'],
   ].filter(([s]) => document.querySelector(s));
@@ -4232,11 +4312,11 @@ gtag('config', 'G-31J8B84FHR');
   ended.style.cssText = 'position:absolute;inset:0;display:none;align-items:center;justify-content:center;margin:0;padding:16px;text-align:center;color:#fff;background:rgba(0,0,0,.72);font-size:15px';
   v.parentNode.style.position = 'relative'; v.parentNode.appendChild(ended);
   v.addEventListener('error', () => { const src = v.getAttribute('src'); if (!src) return;
-    fetch('/api/me').then(r => r.json()).then(me => { if (me.viewing === 'closed' && v.getAttribute('src') === src) ended.style.display = 'flex'; }).catch(() => {}); });
+    fetch('/api/me').then(r => r.json()).then(me => { if (me.viewing === 'closed' && !(me.free || []).includes(src.replace(/^.*\/|\.mp4$/g, '')) && v.getAttribute('src') === src) ended.style.display = 'flex'; }).catch(() => {}); });
   let film = null, last = null;
   const open = f => {
     ended.style.display = 'none';
-    if (window.__sfaViewingClosed) return;
+    if (window.__sfaViewingClosed && !(window.__sfaFree || []).includes(f)) return;
     const li = document.querySelector('.film[data-film="' + f + '"]'); if (!li || !SRC[f]) return;
     film = f; last = document.activeElement;
     m.querySelector('.pl-t').textContent = li.querySelector('.film-title').textContent;
@@ -4650,6 +4730,9 @@ gtag('config', 'G-31J8B84FHR');
         a.style.opacity = '.5'; a.style.cursor = 'default';
       });
     }
+    // 公開の終了の後も無料で観られる作品（FREE_FILMS）。ページの側（ストレンジの画面）は sfa:free で受け取る
+    window.__sfaFree = (m.free || []).map(id => BACK[id]).filter(Boolean);
+    document.dispatchEvent(new CustomEvent('sfa:free', { detail: { free: window.__sfaFree, closed: m.viewing === 'closed' } }));
   }).catch(() => {});
 })();
 </script>
