@@ -2732,7 +2732,7 @@ html.sb-bottom .vote-bar.sbar{translate:-50% 0!important;visibility:visible!impo
 .sfree-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px 2px rgba(49,219,247,.8)}
 @media (prefers-reduced-motion:no-preference){.sfree-dot{animation:sfreeBlink 1.6s ease-in-out infinite}}
 @keyframes sfreeBlink{50%{opacity:.25}}
-.sfree-play{margin-top:clamp(12px,2svh,18px);display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 30px 0 24px;border:0;border-radius:999px;background:#fff;color:#03191b;font-family:var(--jp);font-size:16px;font-weight:700;cursor:pointer;transition:transform .2s,filter .2s}
+.sfree-play{margin-top:clamp(12px,2svh,18px);display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 30px 0 24px;border:0;border-radius:999px;background:var(--cyan);color:#fff;font-family:var(--jp);font-size:16px;font-weight:700;cursor:pointer;transition:transform .2s,filter .2s}
 .sfree-play:hover{transform:translateY(-1px);filter:brightness(1.05)}
 .sfree-play:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .sfree-play[disabled]{opacity:.5;cursor:default;transform:none}
@@ -2822,6 +2822,15 @@ html body .aw2-foot p.aw2-win{display:flex}
 /* ヘッダー右上：「受賞作品を観る」（ストレンジの画面へ）。スマホは再生のアイコンの下に小さく文字 */
 html body .site-header .nav-win .nav-ic path{fill:#fff;stroke:none}
 @media (max-width:720px){html body .site-header .nav-win .nav-t{display:block!important;font-size:9px;font-weight:600;line-height:1;letter-spacing:.02em;margin-top:2px}html body .site-header .nav-win .nav-t::after{content:""}}
+/* 受賞者の写真：左下に作品のポスターを小さく重ねる */
+html body .aw2-thumb.has-img{overflow:visible}
+html body .aw2-thumb.has-img::before{display:none}
+html body .aw2-thumb.has-img img.aw2-pst{position:absolute;z-index:2;inset:auto auto -9% -9%;width:36%;height:auto;aspect-ratio:7/10;object-fit:cover;border:2px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.45);rotate:-6deg;filter:none}
+/* PC：上の賞は BEST FILM の画像の上端に、下の賞は説明の下端にそろえる */
+@media (min-width:721px){
+  html body .aw2-list li:first-child{align-self:start}
+  html body .aw2-list li:last-child{align-self:end;padding-top:clamp(18px,2.6svh,30px)!important}
+}
 /* この画面にいる間は下のバーを隠す（同じ案内なので） */
 html.on-strange .vote-bar.sbar{translate:-50% 140%!important;visibility:hidden!important;transition:translate .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
 </style>
@@ -3193,14 +3202,14 @@ gtag('config', 'G-31J8B84FHR');
           <div class="aw2-foot">
             <div>
               <h3><span class="aw2-bf">BEST FILM</span><span class="aw2-bfja" lang="ja">最優秀作品賞</span></h3>
-              <p class="aw2-win" lang="ja"><span class="aw2-won">WINNER</span><b>ストレンジ</b><small>Ken Ochiai 監督</small></p><p lang="ja"><span class="nb">ノミネート5作品の中から、</span><span class="nb">みなさんの投票で選ばれました。</span></p>
+              <p class="aw2-win" lang="ja"><b>ストレンジ</b><small>Ken Ochiai 監督</small></p><p lang="ja"><span class="nb">ノミネート5作品の中から、</span><span class="nb">みなさんの投票で選ばれました。</span></p>
             </div>
             <a class="btn btn-glass is-strong has-chev aw2-watch" href="#strange">12/31まで無料で観る</a>
           </div>
         </article>
         <ul class="aw2-list">
-          <li><div class="aw2-thumb t1 has-img" aria-hidden="true"><img class="aw2-ph" src="img/ad67374cc8c4ecf9.jpg" alt=""></div><div><h3 class="aw2-name">Best Director</h3><p class="aw2-ja" lang="ja">最優秀監督賞</p><p class="aw2-win" lang="ja"><span class="aw2-won">WINNER</span><b>ジャック・ハワード</b><small>Jack Howard</small><span class="aw2-wf">『もう一度ここで』</span></p></div></li>
-          <li><div class="aw2-thumb t2 has-img" aria-hidden="true"><img class="aw2-ph" src="img/78428826c2878355.jpg" alt=""></div><div><h3 class="aw2-name">Best Actor</h3><p class="aw2-ja" lang="ja">最優秀俳優賞</p><p class="aw2-win" lang="ja"><span class="aw2-won">WINNER</span><b>髙橋 雄祐</b><small>Yusuke Takahashi</small><span class="aw2-wf">『still dark』</span></p></div></li>
+          <li><div class="aw2-thumb t1 has-img" aria-hidden="true"><img class="aw2-ph" src="img/ad67374cc8c4ecf9.jpg" alt=""><img class="aw2-pst" data-poster-of="mou-ichido" alt=""></div><div><h3 class="aw2-name">Best Director</h3><p class="aw2-ja" lang="ja">最優秀監督賞</p><p class="aw2-win" lang="ja"><b>ジャック・ハワード</b><small>Jack Howard</small><span class="aw2-wf">『もう一度ここで』</span></p></div></li>
+          <li><div class="aw2-thumb t2 has-img" aria-hidden="true"><img class="aw2-ph" src="img/e0d61aafee3ee01a.jpg" alt=""><img class="aw2-pst" data-poster-of="still-dark" alt=""></div><div><h3 class="aw2-name">Best Actor</h3><p class="aw2-ja" lang="ja">最優秀俳優賞</p><p class="aw2-win" lang="ja"><b>髙橋 雄祐</b><small>Yusuke Takahashi</small><span class="aw2-wf">『still dark』</span></p></div></li>
         </ul>
       </div>
     </div>
@@ -3442,7 +3451,7 @@ gtag('config', 'G-31J8B84FHR');
     const due = sec.querySelector('.sfree-due'); if (due) due.hidden = true;
   });
   // 下のバーの「無料で観る」・ポスター：この画面へ
-  document.querySelectorAll('.aw2-ph[data-poster-of]').forEach(im => { const c = document.querySelector('.card[data-film="' + im.dataset.posterOf + '"] img'); if (c) im.src = c.src; });
+  document.querySelectorAll('.aw2-ph[data-poster-of], .aw2-pst[data-poster-of]').forEach(im => { const c = document.querySelector('.card[data-film="' + im.dataset.posterOf + '"] img'); if (c) im.src = c.src; });
   document.querySelectorAll('#strange-bar a, a.aw2-watch, a.nav-win').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     scrollTo({top: Math.round(sec.getBoundingClientRect().top + scrollY), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
