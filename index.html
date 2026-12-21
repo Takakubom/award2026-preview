@@ -2754,6 +2754,16 @@ html.sb-bottom .vote-bar.sbar{translate:-50% 0!important;visibility:visible!impo
 @media (max-width:720px){.sfree-logo{width:190px;margin-left:-4px}}
 .sfree-lb .lb-svg{display:block;width:clamp(104px,min(9vw,17svh),140px);height:auto}
 @media (max-width:720px){.sfree-lb .lb-svg{width:92px}}
+/* ストレンジの画面に入る時：BEST FILM のトロフィーのアニメーション（動画）を一度だけ流してから見せる */
+.sfi{position:fixed;inset:0;z-index:2147483600;background:#03191b;opacity:1;transition:opacity .7s ease}
+.sfi[hidden]{display:none}
+.sfi.out{opacity:0;pointer-events:none}
+.sfi video{width:100%;height:100%;object-fit:cover;display:block}
+.sfi-skip{position:absolute;right:max(16px,2vw);bottom:max(16px,3svh);padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(3,25,27,.3);color:#fff;font-family:var(--jp);font-size:12px;letter-spacing:.08em;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sfi-skip:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.sfree.reveal .sfree-in > *{animation:sfreeIn .9s cubic-bezier(.2,.7,.2,1) both}
+.sfree.reveal .sfree-poster{animation-delay:.15s}
+@keyframes sfreeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 /* この画面にいる間は下のバーを隠す（同じ案内なので） */
 html.on-strange .vote-bar.sbar{translate:-50% 140%!important;visibility:hidden!important;transition:translate .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
 </style>
@@ -3319,6 +3329,46 @@ gtag('config', 'G-31J8B84FHR');
 (() => { const im = document.querySelector('#strange-bar .sb-poster img'), c = document.querySelector('.card[data-film="strange"] img'); if (im && c) im.src = c.src; })();
 // ページのいちばん下（フッターの下の余白まで）に来たら、アワードの画面でもバーを出す
 (() => { const r = document.documentElement; const f = () => r.classList.toggle('sb-bottom', scrollY >= r.scrollHeight - innerHeight - 8); addEventListener('scroll', f, {passive:true}); addEventListener('resize', f); f(); })();
+</script>
+<script>
+// ストレンジの画面に初めて来た時：トロフィーのアニメーション（intro-bestfilm*.mp4）を流してから、ストレンジの画面を見せる。
+// ページを開くたびに 1 回。スキップできる。動きを減らす設定・動画が読めない時は流さない
+(() => {
+  const sec = document.getElementById('strange'); if (!sec) return;
+  const root = document.documentElement;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const SRC = matchMedia('(max-width:720px)').matches ? 'intro-bestfilm-sp.mp4' : 'intro-bestfilm.mp4';
+  const box = document.createElement('div'); box.className = 'sfi'; box.hidden = true; box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = '<video muted playsinline preload="none"></video><button class="sfi-skip" type="button">スキップ</button>';
+  document.body.appendChild(box);
+  const v = box.querySelector('video'), skip = box.querySelector('.sfi-skip');
+  // 先に読んでおく（ページを開いて少ししてから）
+  setTimeout(() => { v.preload = 'auto'; v.src = SRC; }, 2500);
+  let done = false, playing = false;
+  const finish = () => {
+    if (!playing) return; playing = false;
+    box.classList.add('out'); root.classList.remove('pl-open');
+    sec.classList.remove('reveal'); void sec.offsetWidth; sec.classList.add('reveal');
+    setTimeout(() => { box.hidden = true; v.pause(); }, 750);
+  };
+  const play = () => {
+    if (done) return; done = true;
+    if (!v.getAttribute('src')) v.src = SRC;
+    playing = true; box.hidden = false; box.classList.remove('out');
+    root.classList.add('pl-open');   // その間はセクション送り・スクロールを止める
+    v.currentTime = 0;
+    const p = v.play(); if (p && p.catch) p.catch(() => { box.hidden = true; root.classList.remove('pl-open'); playing = false; });
+    setTimeout(finish, 9000);   // 念のため
+  };
+  v.addEventListener('ended', finish);
+  v.addEventListener('error', () => { if (playing){ box.hidden = true; root.classList.remove('pl-open'); playing = false; } });
+  skip.addEventListener('click', finish);
+  box.addEventListener('click', e => { if (e.target !== skip) finish(); });
+  addEventListener('keydown', e => { if (playing && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); e.stopImmediatePropagation(); finish(); } }, true);
+  // ストレンジの画面が画面の大半を占めたら流す（スクロール・下のバー・メニューのどれで来ても）
+  new IntersectionObserver(es => { if (es[0].intersectionRatio > .6) play(); }, {threshold:[0,.6,1]}).observe(sec);
+  window.__sfiPlay = play;
+})();
 </script>
 <script>
 // ストレンジの無料公開の画面：背景に予告編（画面に入った時だけ流す）、右にポスター、「本編を無料で観る」でページ内のプレーヤー
